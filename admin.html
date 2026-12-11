@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin | Pradhan Restaurant</title>
+<style>
+:root{color-scheme:light;--g:#0f3b28;--gold:#f2b632;--red:#c8372d;--cream:#fff8ea;--line:#eadfc6;--mut:#6f766c}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:#1f2a22;font-family:system-ui,-apple-system,sans-serif;padding-bottom:90px}
+input,select,button{font:inherit}button{cursor:pointer}
+.box{max-width:380px;margin:60px auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+h1{font-family:Georgia,serif;color:var(--g);font-size:22px;margin:0 0 4px}h2{font-family:Georgia,serif;color:var(--g);font-size:19px;margin:26px 0 10px}
+input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:#fff;margin:4px 0 10px}
+label{font-size:12px;font-weight:700;color:#4d574e}
+.btn{width:100%;border:0;background:var(--g);color:#fff;border-radius:12px;padding:13px;font-weight:800}
+.lnk{background:none;border:0;color:var(--g);text-decoration:underline;padding:8px 0;font-size:13px}
+.wrap{max-width:720px;margin:auto;padding:14px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:12px}
+.row{display:flex;gap:6px;align-items:center;margin-bottom:6px}.row input{margin:0}
+.s{width:84px;flex:0 0 84px}
+.ck{display:flex;align-items:center;gap:3px;white-space:nowrap;margin:0;font-weight:600}.ck input{width:auto;margin:0}
+.b2{flex:0 0 38px;height:40px;border:1px solid var(--line);background:#fff;border-radius:10px}
+.b3{border:1px dashed var(--g);background:#fff;color:var(--g);border-radius:10px;padding:9px 14px;font-weight:700;margin-top:4px}
+.save{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px))}
+.save .btn{max-width:720px;display:block;margin:auto;background:#19a152}
+.msg{font-size:13px;margin:6px 0;color:var(--red)}.okm{color:#1b7a43}
+.rev{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;font-size:13px;border-bottom:1px solid var(--line);padding:8px 0}
+.sm{font-size:12px;color:var(--mut)}
+</style>
+</head>
+<body>
+<div id="login" class="box">
+<h1>🔐 Admin Login</h1><div class="sm" style="margin-bottom:14px">Pradhan Restaurant & Garden</div>
+<label>ईमेल</label><input id="em" type="email" autocomplete="username">
+<label>पासवर्ड</label><input id="pw" type="password" autocomplete="current-password">
+<div class="msg" id="lm"></div>
+<button class="btn" onclick="doLogin()">लॉगिन</button>
+<button class="lnk" onclick="doReset()">पासवर्ड भूल गए / नया पासवर्ड सेट करें</button>
+</div>
+
+<div id="panel" style="display:none"><div class="wrap">
+<div class="top"><div><h1>⚙️ Admin Panel</h1><div class="sm" id="who"></div></div><button class="b3" onclick="doLogout()">लॉगआउट</button></div>
+<h2>सामान्य सेटिंग</h2><div class="card" id="gen"></div>
+<h2>🍽️ मेन्यू</h2><div id="menuBox"></div><button class="b3" onclick="addCat()">+ नई कैटेगरी</button>
+<h2>🔥 कॉम्बो डील्स</h2><div class="card" id="dealBox"></div>
+<h2>🎁 कूपन / ऑफ़र</h2><div class="card" id="cpnBox"></div>
+<h2>⭐ वेबसाइट के रिव्यू</h2><div class="card" id="revBox">लोड हो रहा है...</div>
+</div>
+<div class="save"><div class="msg" id="sm" style="text-align:center;margin:0 0 6px"></div><button class="btn" onclick="save()">💾 सेव करें (वेबसाइट पर लाइव करें)</button></div>
+</div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+import {getFirestore,doc,getDoc,setDoc,collection,getDocs,deleteDoc,query,orderBy} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut,sendPasswordResetEmail} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+const app=initializeApp({apiKey:"AIzaSyBnDwHp5u9mxn_lOrKyOqYen6PUGCOjvxM",authDomain:"sahil-543a3.firebaseapp.com",projectId:"sahil-543a3",storageBucket:"sahil-543a3.firebasestorage.app",messagingSenderId:"516604723372",appId:"1:516604723372:web:846966125986f06e7f1f09"});
+const db=getFirestore(app),auth=getAuth(app),ref=doc(db,"settings","site");
+const $=i=>document.getElementById(i);
+const E=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const M0=[
+["Chinese & Continental","🍜",[["Chowmein",70],["Chilli Potato",130],["Chilli Paneer Dry",150],["Chilli Paneer Gravy",160],["Veg Burger",50],["Veg Sandwich",60],["Grill Sandwich",60],["Club Sandwich",100],["Aloo Sandwich",50],["Red Sauce Pasta",160],["White Sauce Pasta",180],["Moong Dal Chilla",120],["Hakka Noodles",120],["Veg Fried Rice",120],["Dry Manchurian",120],["Steam Momos",100],["Spring Roll",100],["Manchurian Gravy",150]]],
+["Pizza House","🍕",[["Margherita Pizza",140],["Masala Pizza",150],["Paneer Pizza",180],["Vegetarian Pizza",150],["Capsicum Pizza",170],["Pradhan Special Pizza",200]]],
+["Soup","🥣",[["Mulligatawny Soup",120],["Hot N Sour Soup",100],["Tomato Soup",120],["Manchow Soup",120],["Lemon Coriander Soup",140]]],
+["South Indian","🥞",[["Plain Dosa",100],["Masala Dosa",110],["Paneer Dosa",120],["Pav Bhaji",90]]],
+["Breakfast","🍳",[["Poori Sabji",60],["Chole Bhature",100],["Aloo Paratha",70],["Paneer Paratha",90],["Onion Paratha",70],["Fresh Cut Fruits",50],["Juices",50],["Uttapam",100]]],
+["Thali","🍛",[["Fixed Thali",230],["Paratha Thali",140]]]
+];
+const D0=[["Family Combo","Margherita Pizza + Chowmein + 2 Veg Burger",310,360],["Snack Combo","Veg Sandwich + Chowmein + Juices",150,180],["South Indian Combo","Masala Dosa + Pav Bhaji + Juices",220,250]];
+const DEF=()=>({phone:"9870600516",upi:"9627563194@ybl",upiName:"Pradhan Restaurant & Garden",hours:"रोज़ 10 AM – 8 PM",del:20,free:500,min:200,open:true,notice:"",
+menu:M0.map(([c,i,l])=>({c,i,items:l.map(([n,p])=>({n,p,a:true}))})),
+deals:D0.map(([n,d,p,m])=>({n,d,p,m,a:true})),
+coupons:[{code:"PRADHAN10",type:"pct",val:10,min:300,a:true},{code:"WELCOME30",type:"flat",val:30,min:250,a:true}]});
+window.D=DEF();
+const GEN=[["phone","फोन / WhatsApp नंबर (10 अंक)"],["upi","UPI ID (QR इसी से बनता है)"],["upiName","UPI पर दिखने वाला नाम"],["hours","समय (जैसे: रोज़ 10 AM – 8 PM)"],["del","डिलीवरी चार्ज (₹)"],["free","इतने ₹ से ऊपर डिलीवरी फ्री"],["min","मिनिमम ऑर्डर (₹)"],["notice","ऊपर की पट्टी का मैसेज (वैकल्पिक)"]];
+function rGen(){$("gen").innerHTML=GEN.map(([k,l])=>`<label>${l}</label><input value="${E(D[k])}" oninput="D['${k}']=this.value">`).join("")+`<label class="ck" style="margin-top:4px"><input type="checkbox" ${D.open?"checked":""} onchange="D.open=this.checked">✅ ऑर्डर चालू हैं (बंद करने के लिए टिक हटाएँ)</label>`}
+function rMenu(){$("menuBox").innerHTML=D.menu.map((g,gi)=>`<div class="card"><div class="row"><input class="s" style="width:60px;flex:0 0 60px" value="${E(g.i)}" oninput="D.menu[${gi}].i=this.value"><input value="${E(g.c)}" oninput="D.menu[${gi}].c=this.value"><button class="b2" onclick="delCat(${gi})">🗑</button></div>`+g.items.map((x,k)=>`<div class="row"><input value="${E(x.n)}" oninput="D.menu[${gi}].items[${k}].n=this.value"><input class="s" type="number" inputmode="numeric" value="${E(x.p)}" oninput="D.menu[${gi}].items[${k}].p=this.value"><label class="ck"><input type="checkbox" ${x.a!==false?"checked":""} onchange="D.menu[${gi}].items[${k}].a=this.checked">है</label><button class="b2" onclick="delItem(${gi},${k})">🗑</button></div>`).join("")+`<button class="b3" onclick="addItem(${gi})">+ आइटम जोड़ें</button></div>`).join("")}
+function rDeals(){$("dealBox").innerHTML=D.deals.map((x,i)=>`<div style="border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:8px"><input placeholder="डील का नाम" value="${E(x.n)}" oninput="D.deals[${i}].n=this.value"><input placeholder="क्या-क्या मिलेगा" value="${E(x.d)}" oninput="D.deals[${i}].d=this.value"><div class="row"><input type="number" placeholder="डील दाम ₹" value="${E(x.p)}" oninput="D.deals[${i}].p=this.value"><input type="number" placeholder="असली दाम ₹" value="${E(x.m)}" oninput="D.deals[${i}].m=this.value"><label class="ck"><input type="checkbox" ${x.a!==false?"checked":""} onchange="D.deals[${i}].a=this.checked">चालू</label><button class="b2" onclick="delDeal(${i})">🗑</button></div></div>`).join("")+`<button class="b3" onclick="addDeal()">+ नई डील</button>`}
+function rCpn(){$("cpnBox").innerHTML=D.coupons.map((x,i)=>`<div class="row" style="flex-wrap:wrap"><input style="flex:1 1 110px;text-transform:uppercase" placeholder="कोड" value="${E(x.code)}" oninput="D.coupons[${i}].code=this.value.toUpperCase()"><select style="flex:1 1 90px" onchange="D.coupons[${i}].type=this.value"><option value="pct" ${x.type==="pct"?"selected":""}>% छूट</option><option value="flat" ${x.type==="flat"?"selected":""}>₹ छूट</option></select><input class="s" type="number" placeholder="छूट" value="${E(x.val)}" oninput="D.coupons[${i}].val=this.value"><input class="s" type="number" placeholder="मिन ₹" value="${E(x.min)}" oninput="D.coupons[${i}].min=this.value"><label class="ck"><input type="checkbox" ${x.a!==false?"checked":""} onchange="D.coupons[${i}].a=this.checked">चालू</label><button class="b2" onclick="delCpn(${i})">🗑</button></div>`).join("")+`<div class="sm">कोड | % या ₹ | छूट कितनी | कम से कम कितने ₹ का ऑर्डर</div><button class="b3" onclick="addCpn()">+ नया कूपन</button>`}
+function render(){rGen();rMenu();rDeals();rCpn()}
+Object.assign(window,{
+addCat(){D.menu.push({c:"नई कैटेगरी",i:"🍽️",items:[]});rMenu()},
+delCat(g){if(confirm("पूरी कैटेगरी हटानी है?")){D.menu.splice(g,1);rMenu()}},
+addItem(g){D.menu[g].items.push({n:"",p:"",a:true});rMenu()},
+delItem(g,k){D.menu[g].items.splice(k,1);rMenu()},
+addDeal(){D.deals.push({n:"",d:"",p:"",m:"",a:true});rDeals()},
+delDeal(i){D.deals.splice(i,1);rDeals()},
+addCpn(){D.coupons.push({code:"",type:"pct",val:"",min:"",a:true});rCpn()},
+delCpn(i){D.coupons.splice(i,1);rCpn()},
+async delRev(id){if(!confirm("ये रिव्यू हटाना है?"))return;try{await deleteDoc(doc(db,"reviews",id));loadRev()}catch(e){alert("हट नहीं पाया: "+e.code)}},
+async save(){
+ const m=$("sm");m.className="msg";
+ const ph=String(D.phone).replace(/\D/g,"").slice(-10);
+ if(ph.length!==10){m.textContent="फोन नंबर 10 अंकों का होना चाहिए।";return}
+ const up=String(D.upi).trim();if(!/^[\w.\-]+@[\w.\-]+$/.test(up)){m.textContent="UPI ID सही लिखें (जैसे name@bank)।";return}
+ const num=(v,d)=>{v=+v;return isFinite(v)&&v>=0?v:d};
+ const out={phone:ph,upi:up,upiName:String(D.upiName).trim()||"Pradhan Restaurant",hours:String(D.hours).trim(),del:num(D.del,0),free:num(D.free,500),min:num(D.min,0),open:!!D.open,notice:String(D.notice||"").trim(),
+ menu:D.menu.filter(g=>String(g.c).trim()).map(g=>({c:String(g.c).trim(),i:g.i||"🍽️",items:g.items.filter(x=>String(x.n).trim()&&+x.p>0).map(x=>({n:String(x.n).trim(),p:+x.p,a:x.a!==false}))})),
+ deals:D.deals.filter(x=>String(x.n).trim()&&+x.p>0).map(x=>({n:String(x.n).trim(),d:String(x.d||"").trim(),p:+x.p,m:+x.m||+x.p,a:x.a!==false})),
+ coupons:D.coupons.filter(x=>String(x.code).trim()&&+x.val>0).map(x=>({code:String(x.code).trim().toUpperCase(),type:x.type==="flat"?"flat":"pct",val:+x.val,min:num(x.min,0),a:x.a!==false}))};
+ try{await setDoc(ref,out);window.D=out;render();m.className="msg okm";m.textContent="✅ सेव हो गया! वेबसाइट पर अपडेट दिखने लगा।"}
+ catch(e){m.textContent="सेव नहीं हुआ ("+(e.code||e.message)+"). क्या आप सही मालिक अकाउंट से लॉगिन हैं?"}
+},
+async doLogin(){$("lm").textContent="";try{await signInWithEmailAndPassword(auth,$("em").value.trim(),$("pw").value)}catch(e){$("lm").textContent="ईमेल या पासवर्ड गलत है।"}},
+async doReset(){const e=$("em").value.trim();if(!e){$("lm").textContent="पहले ऊपर अपना ईमेल लिखें।";return}try{await sendPasswordResetEmail(auth,e);$("lm").className="msg okm";$("lm").textContent="✅ आपके ईमेल पर पासवर्ड बदलने का लिंक भेज दिया है (Spam भी देखें)।"}catch(x){$("lm").className="msg";$("lm").textContent="ईमेल नहीं भेज पाए। ईमेल सही लिखें।"}},
+doLogout(){signOut(auth)}
+});
+async function loadRev(){try{const s=await getDocs(query(collection(db,"reviews"),orderBy("ts","desc")));
+ $("revBox").innerHTML=s.empty?'<div class="sm">अभी कोई रिव्यू नहीं।</div>':s.docs.map(d=>{const r=d.data();return `<div class="rev"><div><b>${E(r.name)}</b> ${"★".repeat(r.stars||0)}<div class="sm">${E(r.text||"")}</div></div><button class="b2" onclick="delRev('${d.id}')">🗑</button></div>`}).join("")}catch(e){$("revBox").textContent="रिव्यू लोड नहीं हुए।"}}
+onAuthStateChanged(auth,async u=>{
+ $("login").style.display=u?"none":"block";$("panel").style.display=u?"block":"none";
+ if(!u)return;$("who").textContent=u.email;
+ try{const s=await getDoc(ref);if(s.exists())window.D=Object.assign(DEF(),s.data())}catch(e){}
+ render();loadRev()});
+</script>
+</body>
+</html>
