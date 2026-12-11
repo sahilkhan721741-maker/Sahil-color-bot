@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f3b28">
+<title>Pradhan Restaurant & Garden | Shikarpur</title>
+<style>
+:root{color-scheme:light;--g:#0f3b28;--g2:#1b5a3b;--gold:#f2b632;--red:#c8372d;--cream:#fff8ea;--ink:#1f2a22;--mut:#6f766c;--line:#eadfc6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:90px}
+button,input,textarea{font:inherit}button{cursor:pointer}
+#deals,#menu,#reviews,#contact{scroll-margin-top:70px}
+.top{background:var(--red);color:#fff;text-align:center;font-size:12px;font-weight:700;padding:8px;padding-top:calc(8px + env(safe-area-inset-top,0px))}
+header{position:sticky;top:0;z-index:20;background:#fff8eaf2;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{max-width:1100px;margin:auto;padding:10px 16px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:Georgia,serif;color:var(--g);font-weight:800;font-size:19px;line-height:1}.logo small{display:block;font-family:system-ui;font-size:9px;letter-spacing:2px;color:#9a7420;margin-top:3px}
+.cartbtn{border:0;background:var(--g);color:#fff;border-radius:99px;padding:10px 16px;font-weight:800}
+.cartbtn b{background:var(--gold);color:#222;border-radius:99px;padding:1px 8px;margin-left:5px}
+.wrap{max-width:1100px;margin:auto;padding:0 16px}
+.poster{margin-top:16px;border-radius:24px;overflow:hidden;position:relative;color:#fff;padding:clamp(22px,5vw,52px);background:radial-gradient(circle at 85% 20%,#f2b63244,transparent 40%),radial-gradient(circle at 10% 100%,#c8372d55,transparent 45%),linear-gradient(135deg,#0a2a1c,#1b5a3b)}
+.poster:after{content:"🍕🍜🍛";position:absolute;right:14px;bottom:6px;font-size:clamp(50px,12vw,110px);opacity:.9;letter-spacing:-6px;pointer-events:none;z-index:0}
+.poster a,.poster p,.poster h1,.poster .tag{position:relative;z-index:2}
+.tag{display:inline-block;background:var(--gold);color:#2a2000;font-weight:900;font-size:11px;letter-spacing:1.5px;padding:5px 11px;border-radius:99px}
+.poster h1{font-family:Georgia,serif;font-size:clamp(34px,8vw,64px);line-height:1;margin:14px 0 8px}
+.poster h1 em{color:var(--gold);font-style:normal}
+.poster p{max-width:430px;line-height:1.6;color:#f3ecd8;font-size:14px;margin:0 0 18px}
+.cta{display:inline-block;background:var(--gold);color:#2a2000;text-decoration:none;font-weight:900;padding:12px 20px;border-radius:99px;margin-right:8px}
+.cta.o{background:transparent;color:#fff;border:1px solid #fff9}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.facts div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 4px;text-align:center;font-size:11px;color:var(--mut)}.facts b{display:block;color:var(--g);font-size:14px}
+h2{font-family:Georgia,serif;color:var(--g);font-size:26px;margin:0}
+.sec{margin-top:34px}.sub{color:var(--mut);font-size:13px;margin:4px 0 14px}
+.offers{display:flex;gap:10px;overflow:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+.offer{flex:0 0 250px;scroll-snap-align:start;border-radius:16px;padding:14px;color:#fff;background:linear-gradient(135deg,var(--red),#e8683a)}
+.offer:nth-child(2n){background:linear-gradient(135deg,var(--g2),#2f8a58)}.offer:nth-child(3n){background:linear-gradient(135deg,#a8741a,var(--gold));color:#2a2000}
+.offer b{font-size:20px;display:block}.offer span{font-size:12px;opacity:.95}
+.offer code{display:inline-block;margin-top:8px;border:1px dashed currentColor;border-radius:8px;padding:3px 9px;font-weight:900;letter-spacing:1px}
+.deals{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.deal{background:#fff;border:2px solid var(--gold);border-radius:18px;padding:16px;position:relative}
+.deal .ribbon{position:absolute;top:-11px;left:14px;background:var(--red);color:#fff;font-size:11px;font-weight:900;padding:3px 10px;border-radius:99px}
+.deal h3{margin:6px 0 4px;color:var(--g);font-size:16px}.deal p{margin:0 0 10px;color:var(--mut);font-size:12px;line-height:1.5}
+.pr{font-weight:900;color:var(--g);font-size:18px}.pr s{color:#a3a89f;font-weight:500;font-size:13px;margin-left:6px}
+.dealfoot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.search{flex:1;min-width:180px;max-width:300px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.cats{display:flex;gap:8px;overflow:auto;padding:12px 0}
+.cat{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:99px;padding:9px 15px;font-size:13px;font-weight:600}
+.cat.on{background:var(--g);color:#fff;border-color:var(--g)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.item{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;gap:12px;align-items:center;box-shadow:0 4px 14px #1f2a2210}
+.ico{flex:0 0 56px;height:56px;border-radius:16px;background:#fdf0cf;display:grid;place-items:center;font-size:28px}
+.info{flex:1;min-width:0}.info h3{margin:0 0 3px;font-size:14px}.info small{color:var(--mut);font-size:11px}.info .pr{font-size:15px;margin-top:5px}
+.add{border:2px solid var(--g);color:var(--g);background:#fff;border-radius:10px;padding:8px 16px;font-weight:900;font-size:13px}
+.sold{font-size:11px;color:var(--red);font-weight:800}
+.step{display:flex;align-items:center;background:var(--g);color:#fff;border-radius:10px;overflow:hidden}
+.step button{border:0;background:transparent;color:#fff;width:32px;height:34px;font-size:18px;font-weight:900}.step b{min-width:22px;text-align:center}
+.note{background:#fdf0cf;border:1px solid #ecd596;border-radius:12px;padding:12px;font-size:12px;line-height:1.6;color:#5b4515;margin-top:16px}
+.info2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}.card h3{margin:0 0 8px;font-family:Georgia,serif;color:var(--g)}.card p{margin:5px 0;font-size:13px;color:#555d54;line-height:1.6}.card a{color:var(--g);font-weight:700}
+footer{background:#0a2a1c;color:#e8e2d2;text-align:center;padding:26px 16px;margin-top:40px;font-size:12px;line-height:1.8}footer b{font-family:Georgia,serif;color:var(--gold);font-size:18px}
+.cartbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--g);color:#fff;border-radius:16px;padding:13px 16px;display:none;justify-content:space-between;align-items:center;box-shadow:0 10px 30px #0006;max-width:700px;margin:auto;cursor:pointer}
+.cartbar b{color:var(--gold)}
+.back{position:fixed;inset:0;background:#0009;z-index:50;display:none}
+.drawer{position:absolute;right:0;top:0;bottom:0;width:min(450px,100%);background:var(--cream);padding:18px;overflow:auto}
+.dh{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px}
+.x{border:0;background:#eee3c9;border-radius:50%;width:34px;height:34px;font-size:20px}
+.line{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}
+.line .step button{height:30px;width:28px}
+.coupon{display:flex;gap:6px;margin:14px 0 4px}.coupon input{flex:1;padding:11px;border:1px dashed #b79a4c;border-radius:10px;text-transform:uppercase;background:#fff}
+.coupon button{border:0;background:var(--gold);font-weight:900;border-radius:10px;padding:0 16px}
+.msg{font-size:12px;min-height:16px;margin-bottom:6px}.ok{color:#1b7a43}.bad{color:var(--red)}
+.tr{display:flex;justify-content:space-between;margin:7px 0;font-size:13px}.tr.g{color:#1b7a43;font-weight:700}.tr.t{border-top:1px solid var(--line);padding-top:12px;font-size:18px;font-weight:900;color:var(--g)}
+.pri{width:100%;border:0;background:var(--g);color:#fff;border-radius:12px;padding:14px;font-weight:900;margin-top:10px}
+.empty{text-align:center;color:var(--mut);padding:30px 0;font-size:13px}
+.mback{position:fixed;inset:0;background:#0009;z-index:60;display:none;align-items:center;justify-content:center;padding:14px;overflow:auto}
+.modal{background:var(--cream);width:min(560px,100%);max-height:94vh;overflow:auto;border-radius:20px;padding:18px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.f{display:flex;flex-direction:column;gap:4px}.f.full{grid-column:1/-1}
+.f label{font-size:12px;font-weight:700;color:#4d574e}.f input,.f textarea{border:1px solid var(--line);border-radius:10px;padding:11px;background:#fff;width:100%}.f textarea{min-height:70px}
+.pay{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;margin:14px 0}
+#qr{display:flex;justify-content:center;margin:10px 0}
+.sm{font-size:11px;color:var(--mut);line-height:1.6}
+.wa{width:100%;margin-top:12px;border:0;border-radius:12px;background:#19a152;color:#fff;font-weight:900;padding:14px}
+.opt{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:2px solid var(--g);border-radius:14px;padding:13px;margin-bottom:10px;font-size:24px}.opt span{font-size:14px;color:var(--ink)}.opt small{display:block;color:var(--mut);font-size:11px;margin-top:2px}
+.rv{display:flex;gap:12px;overflow:auto;padding:4px 0 10px;scroll-snap-type:x mandatory}
+.rc{flex:0 0 285px;scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 4px 14px #1f2a2210}
+.rc .st{color:var(--gold);letter-spacing:2px;font-size:16px}.rc p{font-size:13px;line-height:1.6;margin:8px 0;color:#3b443d}
+.rc .who{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--mut)}.rc .who b{display:block;color:var(--ink);font-size:13px}
+.av{width:36px;height:36px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:800}
+.gb{font-size:10px;font-weight:800;color:#3367d6;margin-top:8px}
+.rate{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}.rate big{font-family:Georgia,serif;font-size:42px;color:var(--g);font-weight:800}
+.rbtn{border:0;border-radius:99px;padding:11px 18px;font-weight:800;text-decoration:none;font-size:13px}
+.stars{display:flex;gap:4px;font-size:36px;justify-content:center;margin:12px 0}.stars button{border:0;background:none;color:#cfc6ad;font-size:36px;padding:0}.stars button.on{color:var(--gold)}
+.ty{text-align:center;color:#fff;border-radius:22px;padding:34px 22px;background:radial-gradient(circle at 80% 10%,#f2b63244,transparent 45%),linear-gradient(135deg,#0a2a1c,#1b5a3b)}
+.ty h2{color:var(--gold);font-size:30px;margin:8px 0}.ty p{margin:6px 0;line-height:1.6}
+@media(max-width:800px){.grid,.deals{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid,.deals,.info2,.fg{grid-template-columns:1fr}.f.full{grid-column:auto}.poster:after{opacity:.35}}
+</style>
+</head>
+<body>
+<div class="top" id="top"></div>
+<header><div class="nav"><div class="logo">PRADHAN<small>RESTAURANT & GARDEN</small></div><button class="cartbtn" onclick="openCart()">🛒 Cart<b id="cc">0</b></button></div></header>
+<div class="wrap">
+<section class="poster">
+<span class="tag">⭐ 4.1 GOOGLE RATING</span>
+<h1>स्वाद का <em>असली</em><br>ठिकाना</h1>
+<p>पिज़्ज़ा, चाउमीन, डोसा, थाली और बहुत कुछ। आज ही ऑर्डर करें, खाना सीधा आपके घर।</p>
+<a class="cta" href="#deals">🔥 आज की डील्स</a><a class="cta o" href="#menu">मेन्यू देखें</a>
+</section>
+<div class="facts" id="facts"></div>
+
+<section class="sec"><h2>🎁 ऑफ़र्स</h2><p class="sub">कार्ट में कोड डालें और बचत करें।</p>
+<div class="offers" id="offers"></div></section>
+
+<section class="sec" id="deals"><h2>🔥 कॉम्बो डील्स</h2><p class="sub">कम दाम में ज़्यादा स्वाद।</p><div class="deals" id="dealsBox"></div></section>
+
+<section class="sec" id="menu">
+<div class="bar"><div><h2>हमारा मेन्यू</h2></div><input class="search" id="q" placeholder="🔍 मेन्यू में खोजें..." oninput="renderMenu()"></div>
+<div class="cats" id="cats"></div><div class="grid" id="grid"></div>
+<div class="note" id="note"></div>
+</section>
+
+<section class="sec" id="reviews"><h2>⭐ ग्राहकों के रिव्यू</h2>
+<div class="rate"><big id="avg">4.1</big><div><div id="avgStars" style="color:var(--gold);font-size:18px;letter-spacing:2px">★★★★☆</div><div class="sm" id="avgCount">Google पर 45 रिव्यू</div></div>
+<button class="rbtn" style="background:var(--g);color:#fff" onclick="openRV()">✍️ रेटिंग दें</button>
+<a class="rbtn" style="background:#fff;border:1px solid var(--line);color:#3367d6" id="gl" target="_blank" rel="noopener">Google पर रिव्यू दें</a></div>
+<div class="rv" id="rv"></div></section>
+
+<section class="sec info2" id="contact">
+<div class="card"><h3>हमारे बारे में</h3><p><b>Pradhan Restaurant & Garden</b></p><p>Shikarpur में स्वादिष्ट खाने और अच्छे माहौल के लिए आपका स्वागत है।</p><p>मालिक: Sahil Khan</p></div>
+<div class="card"><h3>संपर्क</h3><p>New Anaj Mandi के सामने, Mufti Wara Mohalla, Shikarpur, UP 203395</p><p id="phoneP"></p><p><a target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=28.283981%2C78.004369">📍 Google Maps पर रास्ता देखें</a></p></div>
+</section>
+</div>
+<footer id="foot"></footer>
+
+<div class="cartbar" id="bar" onclick="openCart()"><span><b id="bc">0</b> आइटम • <b id="bt">₹0</b></span><span><b>कार्ट देखें →</b></span></div>
+
+<div class="back" id="cb" onclick="if(event.target===this)closeCart()"><div class="drawer">
+<div class="dh"><h2>आपका कार्ट</h2><button class="x" onclick="closeCart()">×</button></div>
+<div id="ci"></div>
+<div id="cx"></div>
+</div></div>
+
+<div class="mback" id="mb"><div class="modal">
+<div class="dh"><h2>डिलीवरी और पेमेंट</h2><button class="x" onclick="closeCO()">×</button></div>
+<div class="fg">
+<div class="f"><label>पूरा नाम *</label><input id="nm" autocomplete="name"></div>
+<div class="f"><label>मोबाइल नंबर *</label><input id="ph" inputmode="numeric" maxlength="10"></div>
+<div class="f full"><label>पूरा पता *</label><textarea id="ad" placeholder="मकान नंबर, मोहल्ला, सड़क..."></textarea></div>
+<div class="f"><label>पिन कोड *</label><input id="pn" inputmode="numeric" maxlength="6"></div>
+<div class="f"><label>लैंडमार्क</label><input id="lm"></div>
+<div class="f full"><label>खास निर्देश</label><input id="nt" placeholder="वैकल्पिक"></div>
+</div>
+<button class="wa" id="nextBtn" onclick="goNext()" style="background:var(--g)">आगे बढ़ें →</button>
+<div id="opts" style="display:none">
+<p style="font-weight:800;color:var(--g);margin:16px 0 8px">ऑर्डर कैसे करना चाहते हैं?</p>
+<button class="opt" onclick="showQR()">📲 <span><b>QR से पेमेंट करके ऑर्डर</b><small>UPI से अभी पैसे दें</small></span></button>
+<button class="opt" onclick="sendOrder('cod')">💬 <span><b>सीधे WhatsApp पर ऑर्डर</b><small>पेमेंट डिलीवरी पर (Cash / UPI)</small></span></button>
+</div>
+<div class="pay" id="payBox" style="display:none"><b>UPI QR स्कैन करके पेमेंट करें</b><div id="qr"></div><b id="pa" style="font-size:20px;color:var(--g)"></b><p class="sm">UPI ID: <b id="upiTxt"></b><br>पैसे भेजने से पहले UPI ऐप में नाम जाँच लें।</p>
+<div class="note" style="margin:10px 0 0">⚠️ पेमेंट करने के बाद <b>पेमेंट का स्क्रीनशॉट WhatsApp पर ही भेजें।</b> नीचे बटन दबाने पर आपका ऑर्डर WhatsApp में खुलेगा।</div>
+<button class="wa" onclick="sendOrder('qr')">✅ पेमेंट कर दिया, WhatsApp पर ऑर्डर भेजें</button></div>
+</div></div>
+
+<div class="mback" id="rm"><div class="modal">
+<div id="rform"><div class="dh"><h2>अपनी रेटिंग दें</h2><button class="x" onclick="closeRV()">×</button></div>
+<div class="stars" id="stars"></div>
+<div class="f"><label>आपका नाम *</label><input id="rn" autocomplete="name"></div>
+<div class="f" style="margin-top:10px"><label>कमेंट (वैकल्पिक)</label><textarea id="rt" placeholder="खाना और सर्विस कैसी लगी?"></textarea></div>
+<button class="wa" onclick="submitRV()">Google से लॉगिन करके रेटिंग भेजें</button><p class="sm" style="text-align:center">एक Google अकाउंट से सिर्फ़ एक रिव्यू दिया जा सकता है।</p></div>
+<div id="rthanks" style="display:none"><div class="ty"><div style="font-size:54px">🙏</div><h2>धन्यवाद, <span id="tn"></span>!</h2><p id="ts" style="font-size:22px;color:var(--gold)"></p><p>रेटिंग देने के लिए शुक्रिया।<br>आपका दिन शुभ हो! 🌿</p><p class="sm" style="color:#d9d2bd">फिर पधारिएगा, Pradhan Restaurant & Garden</p></div>
+<button class="wa" style="background:var(--g)" onclick="sendRV()">💬 WhatsApp पर रेस्टोरेंट को भी भेजें</button>
+<button class="wa" style="background:#fff;color:var(--g);border:1px solid var(--g)" onclick="closeRV()">बंद करें</button></div>
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const M0=[
+["Chinese & Continental","🍜",[["Chowmein",70],["Chilli Potato",130],["Chilli Paneer Dry",150],["Chilli Paneer Gravy",160],["Veg Burger",50],["Veg Sandwich",60],["Grill Sandwich",60],["Club Sandwich",100],["Aloo Sandwich",50],["Red Sauce Pasta",160],["White Sauce Pasta",180],["Moong Dal Chilla",120],["Hakka Noodles",120],["Veg Fried Rice",120],["Dry Manchurian",120],["Steam Momos",100],["Spring Roll",100],["Manchurian Gravy",150]]],
+["Pizza House","🍕",[["Margherita Pizza",140],["Masala Pizza",150],["Paneer Pizza",180],["Vegetarian Pizza",150],["Capsicum Pizza",170],["Pradhan Special Pizza",200]]],
+["Soup","🥣",[["Mulligatawny Soup",120],["Hot N Sour Soup",100],["Tomato Soup",120],["Manchow Soup",120],["Lemon Coriander Soup",140]]],
+["South Indian","🥞",[["Plain Dosa",100],["Masala Dosa",110],["Paneer Dosa",120],["Pav Bhaji",90]]],
+["Breakfast","🍳",[["Poori Sabji",60],["Chole Bhature",100],["Aloo Paratha",70],["Paneer Paratha",90],["Onion Paratha",70],["Fresh Cut Fruits",50],["Juices",50],["Uttapam",100]]],
+["Thali","🍛",[["Fixed Thali",230],["Paratha Thali",140]]]
+];
+const D0=[
+["Family Combo","Margherita Pizza + Chowmein + 2 Veg Burger",310,360],
+["Snack Combo","Veg Sandwich + Chowmein + Juices",150,180],
+["South Indian Combo","Masala Dosa + Pav Bhaji + Juices",220,250]
+];
+const S0={phone:"9870600516",upi:"9627563194@ybl",upiName:"Pradhan Restaurant & Garden",hours:"रोज़ 10 AM – 8 PM",del:20,free:500,min:200,open:true,notice:"",
+menu:M0.map(([c,i,l])=>({c,i,items:l.map(([n,p])=>({n,p,a:true}))})),
+deals:D0.map(([n,d,p,m])=>({n,d,p,m,a:true})),
+coupons:[{code:"PRADHAN10",type:"pct",val:10,min:300,a:true},{code:"WELCOME30",type:"flat",val:30,min:250,a:true}]};
+let S=S0,ITEMS=[],cat="All",cart={},coupon=null;
+const R=v=>"₹"+Math.round(v);
+const by=id=>ITEMS[id];
+function build(){ITEMS=[];let n=0;
+S.menu.forEach(g=>g.items.forEach(x=>ITEMS.push({id:n++,cat:g.c,ico:g.i,name:x.n,price:+x.p,a:x.a!==false})));
+S.deals.forEach(x=>ITEMS.push({id:n++,cat:"🔥 Deals",ico:"🎉",name:x.n,price:+x.p,deal:1,d:x.d,mrp:+x.m,a:x.a!==false}))}
+function cpn(){return S.coupons.find(c=>c.code===coupon&&c.a!==false)}
+function paint(){
+ document.getElementById("top").textContent=S.open?(S.notice||("🛵 Shikarpur में Home Delivery • "+S.hours)):("⛔ अभी ऑर्डर बंद हैं"+(S.notice?" • "+S.notice:""));
+ document.getElementById("facts").innerHTML=`<div><b>${R(S.del)}</b>डिलीवरी</div><div><b>${R(S.free)}+</b>फ्री डिलीवरी</div><div><b>${R(S.min)}</b>मिनिमम ऑर्डर</div><div><b>${S.hours}</b>समय</div>`;
+ document.getElementById("offers").innerHTML=S.coupons.filter(c=>c.a!==false).map(c=>`<div class="offer"><b>${c.type==="pct"?c.val+"% OFF":R(c.val)+" OFF"}</b><span>${R(c.min)} से ऊपर के ऑर्डर पर</span><br><code>${c.code}</code></div>`).join("")+`<div class="offer"><b>FREE DELIVERY</b><span>${R(S.free)} से ऊपर, अपने आप लागू</span><br><code>AUTO</code></div>`;
+ document.getElementById("note").textContent=`नोट: न्यूनतम ऑर्डर ${R(S.min)} है। डिलीवरी ${R(S.del)} (${R(S.free)}+ पर फ्री)। भुगतान जाँचने के बाद रेस्टोरेंट ऑर्डर कन्फर्म करेगा।`;
+ document.getElementById("phoneP").innerHTML=`फोन / WhatsApp: <a href="tel:+91${S.phone}">${S.phone}</a>`;
+ document.getElementById("foot").innerHTML=`<b>PRADHAN RESTAURANT & GARDEN</b><br>Shikarpur, Uttar Pradesh 203395<br>Home Delivery • ${S.hours}`;
+ document.getElementById("upiTxt").textContent=S.upi}
+window.applySettings=function(d){
+ const old={};for(const id in cart)if(by(id))old[by(id).name]=cart[id];
+ S=Object.assign({},S0,d);build();cart={};
+ ITEMS.forEach(x=>{if(old[x.name]&&x.a)cart[x.id]=old[x.name]});
+ if(coupon&&!cpn())coupon=null;
+ if(cat!=="All"&&!S.menu.some(g=>g.c===cat))cat="All";
+ paint();renderCats();refresh()};
+function stepper(id){const x=by(id);if(x.a===false)return '<span class="sold">उपलब्ध नहीं</span>';const q=cart[id]||0;return q?`<div class="step"><button onclick="chg(${id},-1)">−</button><b>${q}</b><button onclick="chg(${id},1)">+</button></div>`:`<button class="add" onclick="chg(${id},1)">ADD +</button>`}
+function renderCats(){document.getElementById("cats").innerHTML=["All",...S.menu.map(m=>m.c)].map((c,i)=>`<button class="cat ${cat===c?'on':''}" data-c="${i}" onclick="setCat(this)">${c==="All"?"सभी":c}</button>`).join("")}
+function setCat(b){const i=+b.dataset.c;cat=i===0?"All":S.menu[i-1].c;renderCats();renderMenu()}
+function renderMenu(){const q=document.getElementById("q").value.toLowerCase();
+const l=ITEMS.filter(x=>!x.deal&&(cat==="All"||x.cat===cat)&&x.name.toLowerCase().includes(q));
+document.getElementById("grid").innerHTML=l.length?l.map(x=>`<div class="item"><div class="ico">${x.ico}</div><div class="info"><h3>${x.name}</h3><small>${x.cat}</small><div class="pr">${R(x.price)}</div></div>${stepper(x.id)}</div>`).join(""):'<div class="empty">कोई आइटम नहीं मिला।</div>'}
+function renderDeals(){document.getElementById("dealsBox").innerHTML=ITEMS.filter(x=>x.deal).map(x=>`<div class="deal"><span class="ribbon">SAVE ${R(x.mrp-x.price)}</span><h3>${x.name}</h3><p>${x.d}</p><div class="dealfoot"><div class="pr">${R(x.price)}<s>${R(x.mrp)}</s></div>${stepper(x.id)}</div></div>`).join("")}
+function chg(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];refresh()}
+function calc(){let sub=0,cnt=0;for(const id in cart){sub+=by(id).price*cart[id];cnt+=cart[id]}
+let disc=0;const k=cpn();if(k&&sub>=k.min)disc=k.type==="pct"?sub*k.val/100:Math.min(+k.val,sub);
+const del=cnt?(sub>=S.free?0:S.del):0;return{sub,cnt,disc,del,total:sub-disc+del}}
+function refresh(){renderMenu();renderDeals();const c=calc();
+document.getElementById("cc").textContent=c.cnt;document.getElementById("bc").textContent=c.cnt;document.getElementById("bt").textContent=R(c.total);
+document.getElementById("bar").style.display=c.cnt?"flex":"none";
+if(document.getElementById("cb").style.display==="block")renderCart()}
+function renderCart(){const c=calc(),ids=Object.keys(cart);
+document.getElementById("ci").innerHTML=ids.length?ids.map(id=>{const x=by(id);return `<div class="line"><div style="flex:1"><b>${x.name}</b><div class="sm">${R(x.price)} each</div></div>${stepper(+id)}<b style="min-width:52px;text-align:right">${R(x.price*cart[id])}</b></div>`}).join(""):'<div class="empty">कार्ट खाली है। मेन्यू से आइटम जोड़ें।</div>';
+if(!ids.length){document.getElementById("cx").innerHTML="";return}
+const up=c.sub<S.free?`<div class="sm" style="margin-bottom:8px">🛵 ${R(S.free-c.sub)} और जोड़ें, डिलीवरी फ्री!</div>`:"";
+document.getElementById("cx").innerHTML=`<div class="coupon"><input id="cp" placeholder="कूपन कोड" value="${coupon||''}"><button onclick="applyC()">APPLY</button></div><div class="msg" id="cm"></div>${up}
+<div class="tr"><span>Subtotal</span><b>${R(c.sub)}</b></div>${c.disc?`<div class="tr g"><span>डिस्काउंट (${coupon})</span><b>−${R(c.disc)}</b></div>`:""}
+<div class="tr"><span>Delivery</span><b>${c.del?R(c.del):"FREE"}</b></div><div class="tr t"><span>Total</span><b>${R(c.total)}</b></div>
+<button class="pri" onclick="checkout()">चेकआउट करें →</button>`}
+function applyC(){const v=document.getElementById("cp").value.trim().toUpperCase(),c=calc(),k=S.coupons.find(x=>x.code===v&&x.a!==false);
+const say=(t,ok)=>{const m=document.getElementById("cm");m.className="msg "+(ok?"ok":"bad");m.textContent=t};
+if(!k){coupon=null;renderCart();say("गलत कूपन कोड।");return}
+if(c.sub<k.min){coupon=null;renderCart();say(v+" के लिए कम से कम "+R(k.min)+" का ऑर्डर चाहिए।");return}
+coupon=v;refresh();renderCart();say("✅ कूपन लग गया!",1)}
+function openCart(){document.getElementById("cb").style.display="block";renderCart()}
+function closeCart(){document.getElementById("cb").style.display="none"}
+function checkout(){const c=calc();
+if(!S.open){alert("अभी ऑर्डर बंद हैं। कृपया बाद में कोशिश करें।");return}
+if(c.sub<S.min){alert("Minimum order "+R(S.min)+" है। अभी "+R(c.sub)+" का है।");return}
+closeCart();document.getElementById("mb").style.display="flex";
+document.getElementById("opts").style.display="none";document.getElementById("payBox").style.display="none";document.getElementById("nextBtn").style.display="block"}
+function closeCO(){document.getElementById("mb").style.display="none"}
+function valid(){const g=i=>document.getElementById(i).value.trim();
+if(!g("nm")||!/^[6-9]\d{9}$/.test(g("ph"))||!g("ad")||!/^\d{6}$/.test(g("pn"))){alert("नाम, सही 10 अंकों का मोबाइल, पूरा पता और 6 अंकों का पिन कोड भरें।");return false}return true}
+function goNext(){if(!valid())return;document.getElementById("nextBtn").style.display="none";document.getElementById("opts").style.display="block"}
+function showQR(){const c=calc();document.getElementById("payBox").style.display="block";document.getElementById("pa").textContent=R(c.total);
+const el=document.getElementById("qr");el.innerHTML="";
+const u="upi://pay?pa="+S.upi+"&pn="+encodeURIComponent(S.upiName)+"&am="+Math.round(c.total)+"&cu=INR";
+if(window.QRCode)new QRCode(el,{text:u,width:190,height:190});else el.textContent="QR के लिए इंटरनेट चाहिए।";
+document.getElementById("payBox").scrollIntoView({behavior:"smooth",block:"center"})}
+function sendOrder(mode){if(!valid())return;const g=i=>document.getElementById(i).value.trim();
+const c=calc(),rows=Object.keys(cart).map(id=>{const x=by(id);return `${x.name} x ${cart[id]} = ${R(x.price*cart[id])}`}).join("\n");
+const pay=mode==="qr"?"UPI QR (customer will send payment screenshot here; please verify)":"Pay on delivery";
+const m=`NEW HOME DELIVERY ORDER\nRestaurant: Pradhan Restaurant & Garden\nCustomer: ${g("nm")}\nPhone: ${g("ph")}\nAddress: ${g("ad")}\nPincode: ${g("pn")}\nLandmark: ${g("lm")||"Not provided"}\n\nORDER:\n${rows}\n\nSubtotal: ${R(c.sub)}\n${c.disc?`Discount (${coupon}): -${R(c.disc)}\n`:""}Delivery: ${c.del?R(c.del):"FREE"}\nTOTAL: ${R(c.total)}\nPayment: ${pay}\nInstructions: ${g("nt")||"None"}`;
+window.location.href="https://wa.me/91"+S.phone+"?text="+encodeURIComponent(m)}
+const GOOGLE_REVIEW_URL="https://www.google.com/maps/search/?api=1&query=Pradhan+Restaurant+%26+Garden+Shikarpur";
+const REVIEWS=[
+["Balaji Enterprises","","6 महीने पहले","Very nice place for family ..fully vegetarian and best and fast service..."],
+["Nishant Chauhan","Local Guide","2 साल पहले","We went there for a function, everything was fine atmosphere, service and behaviour of the staff but main course was ok ok even I am good with starter."],
+["Abhishek Rawat","Local Guide","1 साल पहले","It is a good place for a small get together, birthday party. price of dishes are reasonable."],
+["Kaushal Kumar","Local Guide","5 साल पहले","Best restaurant in Shikarpur with delicious food,nice service and great ambience..."]
+];
+document.getElementById("gl").href=GOOGLE_REVIEW_URL;
+document.getElementById("rv").innerHTML=REVIEWS.map(r=>`<div class="rc"><div class="st">★★★★★</div><p>“${r[3]}”</p><div class="who"><div class="av">${r[0][0]}</div><div><b>${r[0]}</b>${r[1]?r[1]+" • ":""}${r[2]}</div></div><div class="gb">● Google Review</div></div>`).join("");
+let star=5;
+function drawStars(){document.getElementById("stars").innerHTML=[1,2,3,4,5].map(i=>`<button class="${i<=star?'on':''}" onclick="star=${i};drawStars()">★</button>`).join("")}
+function openRV(){star=5;drawStars();document.getElementById("rform").style.display="block";document.getElementById("rthanks").style.display="none";document.getElementById("rm").style.display="flex"}
+function closeRV(){document.getElementById("rm").style.display="none"}
+function sendRV(){const n=document.getElementById("rn").value.trim(),t=document.getElementById("rt").value.trim();
+const m=`NEW CUSTOMER RATING\nName: ${n}\nRating: ${star}/5\nComment: ${t||"-"}`;
+window.location.href="https://wa.me/91"+S.phone+"?text="+encodeURIComponent(m)}
+build();paint();renderCats();refresh();
+</script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+import {getFirestore,collection,doc,setDoc,serverTimestamp,onSnapshot,query,orderBy,limit} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+const app=initializeApp({apiKey:"AIzaSyBnDwHp5u9mxn_lOrKyOqYen6PUGCOjvxM",authDomain:"sahil-543a3.firebaseapp.com",projectId:"sahil-543a3",storageBucket:"sahil-543a3.firebasestorage.app",messagingSenderId:"516604723372",appId:"1:516604723372:web:846966125986f06e7f1f09"});
+const db=getFirestore(app),col=collection(db,"reviews");
+onSnapshot(doc(db,"settings","site"),s=>{if(s.exists())window.applySettings(s.data())},e=>console.warn("settings:",e));
+const BASE_AVG=4.1,BASE_N=45;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const card=(n,st,tx,meta,tag)=>`<div class="rc"><div class="st">${"★".repeat(st)}${"☆".repeat(5-st)}</div>${tx?`<p>“${esc(tx)}”</p>`:'<p style="color:var(--mut)">(सिर्फ़ रेटिंग दी)</p>'}<div class="who"><div class="av">${esc(n[0]||"?").toUpperCase()}</div><div><b>${esc(n)}</b>${meta}</div></div><div class="gb" style="color:${tag==='site'?'var(--g)':'#3367d6'}">● ${tag==='site'?'Website Review':'Google Review'}</div></div>`;
+onSnapshot(query(col,orderBy("ts","desc"),limit(1000)),snap=>{
+ let sum=0,n=0,site=[];
+ snap.forEach(d=>{const r=d.data();if(!(r.stars>=1&&r.stars<=5))return;sum+=r.stars;n++;if(site.length<20)site.push(r)});
+ const avg=(BASE_AVG*BASE_N+sum)/(BASE_N+n),rd=Math.round(avg);
+ document.getElementById("avg").textContent=avg.toFixed(1);
+ document.getElementById("avgStars").textContent="★".repeat(rd)+"☆".repeat(5-rd);
+ document.getElementById("avgCount").textContent=(BASE_N+n)+" रिव्यू (Google "+BASE_N+" + वेबसाइट "+n+")";
+ document.getElementById("rv").innerHTML=site.map(r=>card(r.name,r.stars,r.text,"नया रिव्यू","site")).join("")+REVIEWS.map(r=>card(r[0],5,r[3],(r[1]?r[1]+" • ":"")+r[2],"g")).join("");
+},e=>console.warn("reviews:",e));
+let busy=false;
+const auth=getAuth(app);
+window.submitRV=async function(){
+ const nm=document.getElementById("rn").value.trim().slice(0,40),tx=document.getElementById("rt").value.trim().slice(0,300);
+ if(!nm){alert("कृपया अपना नाम लिखें।");return}
+ if(busy)return;busy=true;
+ try{
+  let u=auth.currentUser;
+  if(!u){u=(await signInWithPopup(auth,new GoogleAuthProvider())).user}
+  await setDoc(doc(db,"reviews",u.uid),{name:nm,stars:star,text:tx,ts:serverTimestamp()});
+  document.getElementById("tn").textContent=nm;document.getElementById("ts").textContent="★".repeat(star)+"☆".repeat(5-star);
+  document.getElementById("rform").style.display="none";document.getElementById("rthanks").style.display="block";
+ }catch(e){console.warn(e);
+  if(e.code==="permission-denied")alert("आपने इस Google अकाउंट से पहले ही रिव्यू दे दिया है। एक अकाउंट से सिर्फ़ एक रिव्यू दिया जा सकता है।");
+  else if(e.code&&e.code.startsWith("auth/"))alert("रिव्यू देने के लिए Google से लॉगिन करना ज़रूरी है।");
+  else alert("रिव्यू सेव नहीं हो पाया। इंटरनेट जाँचकर दोबारा कोशिश करें।")}
+ busy=false;
+};
+</script>
+</body>
+</html>
