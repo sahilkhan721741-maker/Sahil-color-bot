@@ -1,118 +1,1109 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Admin | Pradhan Restaurant</title>
-<style>
-:root{color-scheme:light;--g:#0f3b28;--gold:#f2b632;--red:#c8372d;--cream:#fff8ea;--line:#eadfc6;--mut:#6f766c}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:#1f2a22;font-family:system-ui,-apple-system,sans-serif;padding-bottom:90px}
-input,select,button{font:inherit}button{cursor:pointer}
-.box{max-width:380px;margin:60px auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
-h1{font-family:Georgia,serif;color:var(--g);font-size:22px;margin:0 0 4px}h2{font-family:Georgia,serif;color:var(--g);font-size:19px;margin:26px 0 10px}
-input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:#fff;margin:4px 0 10px}
-label{font-size:12px;font-weight:700;color:#4d574e}
-.btn{width:100%;border:0;background:var(--g);color:#fff;border-radius:12px;padding:13px;font-weight:800}
-.lnk{background:none;border:0;color:var(--g);text-decoration:underline;padding:8px 0;font-size:13px}
-.wrap{max-width:720px;margin:auto;padding:14px}
-.top{display:flex;justify-content:space-between;align-items:center}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:12px}
-.row{display:flex;gap:6px;align-items:center;margin-bottom:6px}.row input{margin:0}
-.s{width:84px;flex:0 0 84px}
-.ck{display:flex;align-items:center;gap:3px;white-space:nowrap;margin:0;font-weight:600}.ck input{width:auto;margin:0}
-.b2{flex:0 0 38px;height:40px;border:1px solid var(--line);background:#fff;border-radius:10px}
-.b3{border:1px dashed var(--g);background:#fff;color:var(--g);border-radius:10px;padding:9px 14px;font-weight:700;margin-top:4px}
-.save{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px))}
-.save .btn{max-width:720px;display:block;margin:auto;background:#19a152}
-.msg{font-size:13px;margin:6px 0;color:var(--red)}.okm{color:#1b7a43}
-.rev{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;font-size:13px;border-bottom:1px solid var(--line);padding:8px 0}
-.sm{font-size:12px;color:var(--mut)}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MANGALO Admin | Master Store, Coupons &amp; Kitchen Control</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F3F5F9;
+      --surface: #FFFFFF;
+      --primary: #E23744;
+      --secondary: #161922;
+      --accent: #FF8A00;
+      --green: #16A34A;
+      --green-bg: #DCFCE7;
+      --red: #DC2626;
+      --red-bg: #FEE2E2;
+      --text: #161922;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 65px;
+    }
+
+    h1, h2, h3, h4 { font-family: 'Outfit', sans-serif; }
+
+    header {
+      background: var(--secondary);
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 16px 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 14px rgba(22, 25, 34, 0.04);
+    }
+
+    .kitchen-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .switch-btns {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-on {
+      background: var(--green);
+      color: #fff;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-off {
+      background: var(--red);
+      color: #fff;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-on.dim, .btn-off.dim { opacity: 0.4; }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 680px) {
+      .form-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field label {
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .input {
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      background: #fff;
+    }
+
+    .btn {
+      padding: 9px 14px;
+      border: none;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-dark { background: var(--secondary); color: #fff; }
+    .btn-light { background: #F1F5F9; color: var(--text); border: 1px solid var(--border); }
+    .btn-del { background: var(--red-bg); color: var(--red); }
+    .btn-ok { background: var(--green-bg); color: var(--green); }
+
+    .item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      background: #FAFBFD;
+      flex-wrap: wrap;
+    }
+
+    .item-row.dragging {
+      opacity: 0.5;
+      border-style: dashed;
+      border-color: var(--primary);
+    }
+
+    .item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .item-thumb {
+      width: 58px;
+      height: 46px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: #E2E8F0;
+      flex-shrink: 0;
+    }
+
+    .item-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .login-box {
+      max-width: 390px;
+      margin: 50px auto;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--secondary);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: none;
+      z-index: 90;
+    }
+  </style>
 </head>
 <body>
-<div id="login" class="box">
-<h1>🔐 Admin Login</h1><div class="sm" style="margin-bottom:14px">Pradhan Restaurant & Garden</div>
-<label>ईमेल</label><input id="em" type="email" autocomplete="username">
-<label>पासवर्ड</label><input id="pw" type="password" autocomplete="current-password">
-<div class="msg" id="lm"></div>
-<button class="btn" onclick="doLogin()">लॉगिन</button>
-<button class="lnk" onclick="doReset()">पासवर्ड भूल गए / नया पासवर्ड सेट करें</button>
-</div>
 
-<div id="panel" style="display:none"><div class="wrap">
-<div class="top"><div><h1>⚙️ Admin Panel</h1><div class="sm" id="who"></div></div><button class="b3" onclick="doLogout()">लॉगआउट</button></div>
-<h2>सामान्य सेटिंग</h2><div class="card" id="gen"></div>
-<h2>🍽️ मेन्यू</h2><div id="menuBox"></div><button class="b3" onclick="addCat()">+ नई कैटेगरी</button>
-<h2>🔥 कॉम्बो डील्स</h2><div class="card" id="dealBox"></div>
-<h2>🎁 कूपन / ऑफ़र</h2><div class="card" id="cpnBox"></div>
-<h2>⭐ वेबसाइट के रिव्यू</h2><div class="card" id="revBox">लोड हो रहा है...</div>
-</div>
-<div class="save"><div class="msg" id="sm" style="text-align:center;margin:0 0 6px"></div><button class="btn" onclick="save()">💾 सेव करें (वेबसाइट पर लाइव करें)</button></div>
-</div>
+  <div id="toast" class="toast"></div>
 
-<script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
-import {getFirestore,doc,getDoc,setDoc,collection,getDocs,deleteDoc,query,orderBy} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
-import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut,sendPasswordResetEmail} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
-const app=initializeApp({apiKey:"AIzaSyBnDwHp5u9mxn_lOrKyOqYen6PUGCOjvxM",authDomain:"sahil-543a3.firebaseapp.com",projectId:"sahil-543a3",storageBucket:"sahil-543a3.firebasestorage.app",messagingSenderId:"516604723372",appId:"1:516604723372:web:846966125986f06e7f1f09"});
-const db=getFirestore(app),auth=getAuth(app),ref=doc(db,"settings","site");
-const $=i=>document.getElementById(i);
-const E=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const M0=[
-["Chinese & Continental","🍜",[["Chowmein",70],["Chilli Potato",130],["Chilli Paneer Dry",150],["Chilli Paneer Gravy",160],["Veg Burger",50],["Veg Sandwich",60],["Grill Sandwich",60],["Club Sandwich",100],["Aloo Sandwich",50],["Red Sauce Pasta",160],["White Sauce Pasta",180],["Moong Dal Chilla",120],["Hakka Noodles",120],["Veg Fried Rice",120],["Dry Manchurian",120],["Steam Momos",100],["Spring Roll",100],["Manchurian Gravy",150]]],
-["Pizza House","🍕",[["Margherita Pizza",140],["Masala Pizza",150],["Paneer Pizza",180],["Vegetarian Pizza",150],["Capsicum Pizza",170],["Pradhan Special Pizza",200]]],
-["Soup","🥣",[["Mulligatawny Soup",120],["Hot N Sour Soup",100],["Tomato Soup",120],["Manchow Soup",120],["Lemon Coriander Soup",140]]],
-["South Indian","🥞",[["Plain Dosa",100],["Masala Dosa",110],["Paneer Dosa",120],["Pav Bhaji",90]]],
-["Breakfast","🍳",[["Poori Sabji",60],["Chole Bhature",100],["Aloo Paratha",70],["Paneer Paratha",90],["Onion Paratha",70],["Fresh Cut Fruits",50],["Juices",50],["Uttapam",100]]],
-["Thali","🍛",[["Fixed Thali",230],["Paratha Thali",140]]]
-];
-const D0=[["Family Combo","Margherita Pizza + Chowmein + 2 Veg Burger",310,360],["Snack Combo","Veg Sandwich + Chowmein + Juices",150,180],["South Indian Combo","Masala Dosa + Pav Bhaji + Juices",220,250]];
-const DEF=()=>({phone:"9870600516",upi:"9627563194@ybl",upiName:"Pradhan Restaurant & Garden",hours:"रोज़ 10 AM – 8 PM",del:20,free:500,min:200,open:true,notice:"",
-menu:M0.map(([c,i,l])=>({c,i,items:l.map(([n,p])=>({n,p,a:true}))})),
-deals:D0.map(([n,d,p,m])=>({n,d,p,m,a:true})),
-coupons:[{code:"PRADHAN10",type:"pct",val:10,min:300,a:true},{code:"WELCOME30",type:"flat",val:30,min:250,a:true}]});
-window.D=DEF();
-const GEN=[["phone","फोन / WhatsApp नंबर (10 अंक)"],["upi","UPI ID (QR इसी से बनता है)"],["upiName","UPI पर दिखने वाला नाम"],["hours","समय (जैसे: रोज़ 10 AM – 8 PM)"],["del","डिलीवरी चार्ज (₹)"],["free","इतने ₹ से ऊपर डिलीवरी फ्री"],["min","मिनिमम ऑर्डर (₹)"],["notice","ऊपर की पट्टी का मैसेज (वैकल्पिक)"]];
-function rGen(){$("gen").innerHTML=GEN.map(([k,l])=>`<label>${l}</label><input value="${E(D[k])}" oninput="D['${k}']=this.value">`).join("")+`<label class="ck" style="margin-top:4px"><input type="checkbox" ${D.open?"checked":""} onchange="D.open=this.checked">✅ ऑर्डर चालू हैं (बंद करने के लिए टिक हटाएँ)</label>`}
-function rMenu(){$("menuBox").innerHTML=D.menu.map((g,gi)=>`<div class="card"><div class="row"><input class="s" style="width:60px;flex:0 0 60px" value="${E(g.i)}" oninput="D.menu[${gi}].i=this.value"><input value="${E(g.c)}" oninput="D.menu[${gi}].c=this.value"><button class="b2" onclick="delCat(${gi})">🗑</button></div>`+g.items.map((x,k)=>`<div class="row"><input value="${E(x.n)}" oninput="D.menu[${gi}].items[${k}].n=this.value"><input class="s" type="number" inputmode="numeric" value="${E(x.p)}" oninput="D.menu[${gi}].items[${k}].p=this.value"><label class="ck"><input type="checkbox" ${x.a!==false?"checked":""} onchange="D.menu[${gi}].items[${k}].a=this.checked">है</label><button class="b2" onclick="delItem(${gi},${k})">🗑</button></div>`).join("")+`<button class="b3" onclick="addItem(${gi})">+ आइटम जोड़ें</button></div>`).join("")}
-function rDeals(){$("dealBox").innerHTML=D.deals.map((x,i)=>`<div style="border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:8px"><input placeholder="डील का नाम" value="${E(x.n)}" oninput="D.deals[${i}].n=this.value"><input placeholder="क्या-क्या मिलेगा" value="${E(x.d)}" oninput="D.deals[${i}].d=this.value"><div class="row"><input type="number" placeholder="डील दाम ₹" value="${E(x.p)}" oninput="D.deals[${i}].p=this.value"><input type="number" placeholder="असली दाम ₹" value="${E(x.m)}" oninput="D.deals[${i}].m=this.value"><label class="ck"><input type="checkbox" ${x.a!==false?"checked":""} onchange="D.deals[${i}].a=this.checked">चालू</label><button class="b2" onclick="delDeal(${i})">🗑</button></div></div>`).join("")+`<button class="b3" onclick="addDeal()">+ नई डील</button>`}
-function rCpn(){$("cpnBox").innerHTML=D.coupons.map((x,i)=>`<div class="row" style="flex-wrap:wrap"><input style="flex:1 1 110px;text-transform:uppercase" placeholder="कोड" value="${E(x.code)}" oninput="D.coupons[${i}].code=this.value.toUpperCase()"><select style="flex:1 1 90px" onchange="D.coupons[${i}].type=this.value"><option value="pct" ${x.type==="pct"?"selected":""}>% छूट</option><option value="flat" ${x.type==="flat"?"selected":""}>₹ छूट</option></select><input class="s" type="number" placeholder="छूट" value="${E(x.val)}" oninput="D.coupons[${i}].val=this.value"><input class="s" type="number" placeholder="मिन ₹" value="${E(x.min)}" oninput="D.coupons[${i}].min=this.value"><label class="ck"><input type="checkbox" ${x.a!==false?"checked":""} onchange="D.coupons[${i}].a=this.checked">चालू</label><button class="b2" onclick="delCpn(${i})">🗑</button></div>`).join("")+`<div class="sm">कोड | % या ₹ | छूट कितनी | कम से कम कितने ₹ का ऑर्डर</div><button class="b3" onclick="addCpn()">+ नया कूपन</button>`}
-function render(){rGen();rMenu();rDeals();rCpn()}
-Object.assign(window,{
-addCat(){D.menu.push({c:"नई कैटेगरी",i:"🍽️",items:[]});rMenu()},
-delCat(g){if(confirm("पूरी कैटेगरी हटानी है?")){D.menu.splice(g,1);rMenu()}},
-addItem(g){D.menu[g].items.push({n:"",p:"",a:true});rMenu()},
-delItem(g,k){D.menu[g].items.splice(k,1);rMenu()},
-addDeal(){D.deals.push({n:"",d:"",p:"",m:"",a:true});rDeals()},
-delDeal(i){D.deals.splice(i,1);rDeals()},
-addCpn(){D.coupons.push({code:"",type:"pct",val:"",min:"",a:true});rCpn()},
-delCpn(i){D.coupons.splice(i,1);rCpn()},
-async delRev(id){if(!confirm("ये रिव्यू हटाना है?"))return;try{await deleteDoc(doc(db,"reviews",id));loadRev()}catch(e){alert("हट नहीं पाया: "+e.code)}},
-async save(){
- const m=$("sm");m.className="msg";
- const ph=String(D.phone).replace(/\D/g,"").slice(-10);
- if(ph.length!==10){m.textContent="फोन नंबर 10 अंकों का होना चाहिए।";return}
- const up=String(D.upi).trim();if(!/^[\w.\-]+@[\w.\-]+$/.test(up)){m.textContent="UPI ID सही लिखें (जैसे name@bank)।";return}
- const num=(v,d)=>{v=+v;return isFinite(v)&&v>=0?v:d};
- const out={phone:ph,upi:up,upiName:String(D.upiName).trim()||"Pradhan Restaurant",hours:String(D.hours).trim(),del:num(D.del,0),free:num(D.free,500),min:num(D.min,0),open:!!D.open,notice:String(D.notice||"").trim(),
- menu:D.menu.filter(g=>String(g.c).trim()).map(g=>({c:String(g.c).trim(),i:g.i||"🍽️",items:g.items.filter(x=>String(x.n).trim()&&+x.p>0).map(x=>({n:String(x.n).trim(),p:+x.p,a:x.a!==false}))})),
- deals:D.deals.filter(x=>String(x.n).trim()&&+x.p>0).map(x=>({n:String(x.n).trim(),d:String(x.d||"").trim(),p:+x.p,m:+x.m||+x.p,a:x.a!==false})),
- coupons:D.coupons.filter(x=>String(x.code).trim()&&+x.val>0).map(x=>({code:String(x.code).trim().toUpperCase(),type:x.type==="flat"?"flat":"pct",val:+x.val,min:num(x.min,0),a:x.a!==false}))};
- try{await setDoc(ref,out);window.D=out;render();m.className="msg okm";m.textContent="✅ सेव हो गया! वेबसाइट पर अपडेट दिखने लगा।"}
- catch(e){m.textContent="सेव नहीं हुआ ("+(e.code||e.message)+"). क्या आप सही मालिक अकाउंट से लॉगिन हैं?"}
-},
-async doLogin(){$("lm").textContent="";try{await signInWithEmailAndPassword(auth,$("em").value.trim(),$("pw").value)}catch(e){$("lm").textContent="ईमेल या पासवर्ड गलत है।"}},
-async doReset(){const e=$("em").value.trim();if(!e){$("lm").textContent="पहले ऊपर अपना ईमेल लिखें।";return}try{await sendPasswordResetEmail(auth,e);$("lm").className="msg okm";$("lm").textContent="✅ आपके ईमेल पर पासवर्ड बदलने का लिंक भेज दिया है (Spam भी देखें)।"}catch(x){$("lm").className="msg";$("lm").textContent="ईमेल नहीं भेज पाए। ईमेल सही लिखें।"}},
-doLogout(){signOut(auth)}
-});
-async function loadRev(){try{const s=await getDocs(query(collection(db,"reviews"),orderBy("ts","desc")));
- $("revBox").innerHTML=s.empty?'<div class="sm">अभी कोई रिव्यू नहीं।</div>':s.docs.map(d=>{const r=d.data();return `<div class="rev"><div><b>${E(r.name)}</b> ${"★".repeat(r.stars||0)}<div class="sm">${E(r.text||"")}</div></div><button class="b2" onclick="delRev('${d.id}')">🗑</button></div>`}).join("")}catch(e){$("revBox").textContent="रिव्यू लोड नहीं हुए।"}}
-onAuthStateChanged(auth,async u=>{
- $("login").style.display=u?"none":"block";$("panel").style.display=u?"block":"none";
- if(!u)return;$("who").textContent=u.email;
- try{const s=await getDoc(ref);if(s.exists())window.D=Object.assign(DEF(),s.data())}catch(e){}
- render();loadRev()});
-</script>
+  <!-- Firebase Admin Login -->
+  <div id="loginScreen" class="container">
+    <div class="card login-box">
+      <h2 style="font-size: 1.5rem; margin-bottom: 4px;">MANGALO Admin Login</h2>
+      <p style="font-size: 0.84rem; color: var(--muted); margin-bottom: 14px;">Firebase Admin Email &amp; Password se login karein.</p>
+      <form id="loginForm">
+        <div class="field" style="margin-bottom: 10px;">
+          <label for="emailInp">Admin Email</label>
+          <input type="email" id="emailInp" class="input" required />
+        </div>
+        <div class="field" style="margin-bottom: 14px;">
+          <label for="passInp">Password</label>
+          <input type="password" id="passInp" class="input" required />
+        </div>
+        <p id="loginErr" style="color: var(--red); font-size: 0.82rem; margin-bottom: 8px; display: none;"></p>
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 11px;">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main Admin Panel -->
+  <div id="adminPanel" style="display: none;">
+    <header>
+      <div>
+        <h1 style="font-size: 1.25rem;">MANGALO — Master Admin Control</h1>
+        <small id="adminUserLabel" style="opacity: 0.75; font-size: 0.75rem;"></small>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <a href="index.html" target="_blank" class="btn btn-light" style="text-decoration: none;">View Website &nearr;</a>
+        <button type="button" id="logoutBtn" class="btn btn-del">Logout</button>
+      </div>
+    </header>
+
+    <div class="container">
+      <!-- Kitchen ON / OFF Master Switch -->
+      <section class="card kitchen-box">
+        <div>
+          <span style="font-size: 0.72rem; font-weight: 800; color: var(--muted); text-transform: uppercase;">Kitchen Status Switch</span>
+          <h2 id="kitchenStateTitle" style="font-size: 1.3rem; color: var(--green);">KITCHEN IS OPEN</h2>
+          <small style="color: var(--muted);">OFF karte hi website par ordering ruk jayegi.</small>
+        </div>
+        <div class="switch-btns">
+          <button type="button" id="setKitchenOn" class="btn-on">KITCHEN ON</button>
+          <button type="button" id="setKitchenOff" class="btn-off">KITCHEN OFF</button>
+        </div>
+      </section>
+
+      <!-- Navigation Tabs -->
+      <div class="tabs">
+        <button type="button" class="tab-btn active" data-panel="productsPanel">Products &amp; Order</button>
+        <button type="button" class="tab-btn" data-panel="couponsPanel">Coupon Codes (Date &amp; Time)</button>
+        <button type="button" class="tab-btn" data-panel="adPanel">Top Poster &amp; Ticker</button>
+        <button type="button" class="tab-btn" data-panel="categoriesPanel">Categories</button>
+        <button type="button" class="tab-btn" data-panel="masterSitePanel">Master Site &amp; Sections</button>
+      </div>
+
+      <!-- TAB 1: PRODUCTS ADD / EDIT / DELETE / UP-DOWN / DRAG -->
+      <div id="productsPanel" class="admin-panel-tab">
+        <div class="card">
+          <h3 id="prodFormHeading" style="margin-bottom: 12px;">Add New Product</h3>
+          <form id="productForm">
+            <input type="hidden" id="editProdId" />
+            <div class="form-grid">
+              <div class="field">
+                <label for="pName">Product Name *</label>
+                <input type="text" id="pName" class="input" required placeholder="e.g. Cheese Corn Momos (8 Pcs)" />
+              </div>
+
+              <div class="field">
+                <label for="pSub">Tagline / Short Description *</label>
+                <input type="text" id="pSub" class="input" required placeholder="e.g. Crispy golden with cheesy dip" />
+              </div>
+
+              <div class="field">
+                <label for="pCategory">Category *</label>
+                <select id="pCategory" class="input" required></select>
+              </div>
+
+              <div class="field">
+                <label for="pPrice">Price (₹) *</label>
+                <input type="number" id="pPrice" class="input" min="1" step="1" required placeholder="e.g. 110" />
+              </div>
+
+              <div class="field">
+                <label for="pImgUrl">Photo URL</label>
+                <input type="url" id="pImgUrl" class="input" placeholder="https://..." />
+              </div>
+
+              <div class="field">
+                <label for="pImgFile">Ya Phone/Gallery se Photo Upload karein</label>
+                <input type="file" id="pImgFile" class="input" accept="image/*" />
+              </div>
+
+              <div class="field" style="justify-content: center; gap: 8px;">
+                <label style="display: flex; align-items: center; gap: 7px; cursor: pointer;">
+                  <input type="checkbox" id="pAvailable" checked />
+                  <span>Available (In Stock)</span>
+                </label>
+                <label style="display: flex; align-items: center; gap: 7px; cursor: pointer;">
+                  <input type="checkbox" id="pPopular" />
+                  <span>Show in Bestsellers</span>
+                </label>
+              </div>
+            </div>
+
+            <div style="margin-top: 14px; display: flex; gap: 8px;">
+              <button type="submit" id="saveProdBtn" class="btn btn-primary">Save Product</button>
+              <button type="button" id="cancelProdEditBtn" class="btn btn-light" style="display: none;">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div style="margin-bottom: 12px;">
+            <h3>All Menu Products (Position &amp; Control)</h3>
+            <small style="color: var(--muted);">Upar dikhane ke liye <strong>↑ Up</strong> ya <strong>↓ Down</strong> dabayein (ya drag karein).</small>
+          </div>
+          <div id="adminProductList"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: COUPON CODES WITH START & END DATE + TIME -->
+      <div id="couponsPanel" class="admin-panel-tab" style="display: none;">
+        <div class="card">
+          <h3 style="margin-bottom: 6px;">Create Discount Coupon Code</h3>
+          <p style="font-size: 0.8rem; color: var(--muted); margin-bottom: 14px;">
+            Code ka naam (jaise <strong>MANGALO15</strong>), discount (₹ ya %), aur <strong>Start Date &amp; Time</strong> se <strong>End Date &amp; Time</strong> set karein. Sirf isi time window mein code kaam karega.
+          </p>
+          <form id="couponForm" class="form-grid">
+            <div class="field">
+              <label for="cpCode">Coupon Code Name *</label>
+              <input type="text" id="cpCode" class="input" required placeholder="e.g. MANGALO15" style="text-transform: uppercase;" />
+            </div>
+
+            <div class="field">
+              <label for="cpType">Discount Type *</label>
+              <select id="cpType" class="input">
+                <option value="flat">Flat Discount (₹)</option>
+                <option value="percent">Percentage Discount (%)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="cpValue">Discount Value *</label>
+              <input type="number" id="cpValue" class="input" min="1" required placeholder="e.g. 15" />
+            </div>
+
+            <div class="field">
+              <label for="cpMinOrder">Minimum Order Amount (₹)</label>
+              <input type="number" id="cpMinOrder" class="input" min="0" value="99" />
+            </div>
+
+            <div class="field">
+              <label for="cpStartDt">Valid From (Start Date &amp; Time) *</label>
+              <input type="datetime-local" id="cpStartDt" class="input" required />
+            </div>
+
+            <div class="field">
+              <label for="cpEndDt">Valid Until (End Date &amp; Time) *</label>
+              <input type="datetime-local" id="cpEndDt" class="input" required />
+            </div>
+
+            <div style="grid-column: 1 / -1;">
+              <button type="submit" class="btn btn-primary">Save &amp; Activate Coupon</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom: 10px;">Active &amp; Scheduled Coupons</h3>
+          <div id="adminCouponList"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: TOP POSTER BANNER & MOVING TICKER -->
+      <div id="adPanel" class="admin-panel-tab" style="display: none;">
+        <div class="card">
+          <h3 style="margin-bottom: 12px;">Top Advertisement Poster &amp; Moving Line</h3>
+          <form id="adForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="adRibbon">Poster Badge Tag</label>
+                <input type="text" id="adRibbon" class="input" placeholder="TODAY'S HOT OFFER" />
+              </div>
+              <div class="field">
+                <label for="adTitle">Poster Headline *</label>
+                <input type="text" id="adTitle" class="input" required placeholder="Maharaja Double Decker Burger" />
+              </div>
+              <div class="field">
+                <label for="adDesc">Poster Tagline / Offer Text *</label>
+                <input type="text" id="adDesc" class="input" required placeholder="Double patty + extra cheese offer in Shikarpur" />
+              </div>
+              <div class="field">
+                <label for="adProductSelect">Order Now Button Kis Item Ko Add Kare?</label>
+                <select id="adProductSelect" class="input"></select>
+              </div>
+              <div class="field">
+                <label for="adPrice">Offer Price (₹)</label>
+                <input type="number" id="adPrice" class="input" min="1" placeholder="130" />
+              </div>
+              <div class="field">
+                <label for="adOldPrice">Old / MRP Price (₹)</label>
+                <input type="number" id="adOldPrice" class="input" min="1" placeholder="170" />
+              </div>
+              <div class="field">
+                <label for="adImgUrl">Poster Photo URL</label>
+                <input type="url" id="adImgUrl" class="input" placeholder="https://..." />
+              </div>
+              <div class="field">
+                <label for="adImgFile">Ya Poster Photo Upload Karein</label>
+                <input type="file" id="adImgFile" class="input" accept="image/*" />
+              </div>
+              <div class="field" style="grid-column: 1 / -1;">
+                <label for="tickerText">Upar Chalne Wali Patli Line (Offer / Notice)</label>
+                <input type="text" id="tickerText" class="input" placeholder="🔥 Shikarpur mein 30 min delivery | Min order ₹99 | Delivery ₹19 (₹699+ FREE, Snacks ko chhodkar)" />
+              </div>
+            </div>
+            <div style="margin-top: 14px;">
+              <button type="submit" class="btn btn-primary">Update Poster &amp; Live Website</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- TAB 4: CATEGORIES -->
+      <div id="categoriesPanel" class="admin-panel-tab" style="display: none;">
+        <div class="card">
+          <h3 style="margin-bottom: 12px;">Add Category</h3>
+          <form id="catForm" class="form-grid">
+            <div class="field">
+              <label for="cName">Category Name *</label>
+              <input type="text" id="cName" class="input" required placeholder="e.g. Momos, Burger, Pizza, Snacks" />
+            </div>
+            <div class="field">
+              <label for="cImgUrl">Category Image URL</label>
+              <input type="url" id="cImgUrl" class="input" placeholder="https://..." />
+            </div>
+            <div style="grid-column: 1 / -1;">
+              <button type="submit" class="btn btn-primary">Add Category</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom: 10px;">Categories List</h3>
+          <div id="adminCatList"></div>
+        </div>
+      </div>
+
+      <!-- TAB 5: MASTER SITE CONTROLS, CUSTOM BLOCKS & EMERGENCY SHUTDOWN -->
+      <div id="masterSitePanel" class="admin-panel-tab" style="display: none;">
+        <div class="card">
+          <h3 style="margin-bottom: 12px;">Website Layout, Helpline &amp; Form Labels</h3>
+          <form id="masterSettingsForm" class="form-grid">
+            <div class="field">
+              <label for="cfgWhatsApp">Order WhatsApp Number (with country code, e.g. 919627563194)</label>
+              <input type="text" id="cfgWhatsApp" class="input" placeholder="919627563194" />
+            </div>
+            <div class="field">
+              <label for="cfgHelpline">Floating WhatsApp Helpline Number</label>
+              <input type="text" id="cfgHelpline" class="input" placeholder="9186860512" />
+            </div>
+            <div class="field">
+              <label for="cfgMinOrder">Minimum Order Amount (₹)</label>
+              <input type="number" id="cfgMinOrder" class="input" min="0" value="99" />
+            </div>
+            <div class="field">
+              <label for="cfgDeliveryFee">Delivery Charge (₹)</label>
+              <input type="number" id="cfgDeliveryFee" class="input" min="0" value="19" />
+            </div>
+            <div class="field">
+              <label for="cfgNameLabel">Form Name Label</label>
+              <input type="text" id="cfgNameLabel" class="input" placeholder="Your Name (अपना नाम डालें)" />
+            </div>
+            <div class="field">
+              <label for="cfgMobileLabel">Form Mobile Label</label>
+              <input type="text" id="cfgMobileLabel" class="input" placeholder="Mobile Number (अपना मोबाइल नंबर डालें)" />
+            </div>
+            <div class="field" style="grid-column: 1 / -1; flex-direction: row; gap: 18px; flex-wrap: wrap;">
+              <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                <input type="checkbox" id="cfgShowAd" checked />
+                <span>Show Top Ad Poster</span>
+              </label>
+              <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                <input type="checkbox" id="cfgShowCategories" checked />
+                <span>Show Categories</span>
+              </label>
+              <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                <input type="checkbox" id="cfgShowBestsellers" checked />
+                <span>Show Bestsellers</span>
+              </label>
+            </div>
+            <div style="grid-column: 1 / -1;">
+              <button type="submit" class="btn btn-primary">Save Site Controls</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom: 10px;">Add Extra Custom Section / Notice Block</h3>
+          <form id="customBlockForm" class="form-grid">
+            <div class="field">
+              <label for="cbTitle">Section Heading *</label>
+              <input type="text" id="cbTitle" class="input" required placeholder="e.g. Special Combo Deal" />
+            </div>
+            <div class="field">
+              <label for="cbText">Section Message / Offer *</label>
+              <input type="text" id="cbText" class="input" required placeholder="e.g. Order any 2 burgers & get a free drink!" />
+            </div>
+            <div style="grid-column: 1 / -1;">
+              <button type="submit" class="btn btn-dark">Add Custom Block</button>
+            </div>
+          </form>
+          <div id="adminCustomBlocksList" style="margin-top: 12px;"></div>
+        </div>
+
+        <div class="card" style="border-color: #FCA5A5; background: #FFF5F5;">
+          <h3 style="color: var(--red); margin-bottom: 6px;">Master Website Power Switch</h3>
+          <p style="font-size: 0.82rem; color: var(--muted); margin-bottom: 12px;">
+            Is switch se aap website ko <strong>LIVE</strong> ya <strong>MAINTENANCE / OFF</strong> kar sakte hain.
+          </p>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" id="siteLiveBtn" class="btn btn-ok">Website LIVE</button>
+            <button type="button" id="siteShutdownBtn" class="btn btn-del">Website OFF / Maintenance</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      query,
+      orderBy,
+      serverTimestamp,
+      writeBatch
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import {
+      getStorage,
+      ref,
+      uploadBytes,
+      getDownloadURL
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+
+    // APNE MANGALO FIREBASE PROJECT KI CONFIG YAHAN DALEIN
+    const firebaseConfig = {
+      apiKey: "YOUR_MANGALO_API_KEY",
+      authDomain: "YOUR_MANGALO_PROJECT.firebaseapp.com",
+      projectId: "YOUR_MANGALO_PROJECT_ID",
+      storageBucket: "YOUR_MANGALO_PROJECT.appspot.com",
+      messagingSenderId: "YOUR_MANGALO_SENDER_ID",
+      appId: "YOUR_MANGALO_APP_ID"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const storage = getStorage(app);
+
+    const FALLBACK = "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80";
+
+    const store = {
+      kitchenOpen: true,
+      categories: [],
+      products: [],
+      coupons: [],
+      customBlocks: []
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => (el.style.display = "none"), 2500);
+    }
+
+    function esc(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      document.getElementById("loginErr").style.display = "none";
+      try {
+        await signInWithEmailAndPassword(auth, document.getElementById("emailInp").value.trim(), document.getElementById("passInp").value);
+      } catch {
+        const err = document.getElementById("loginErr");
+        err.textContent = "Galat email ya password.";
+        err.style.display = "block";
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        document.getElementById("loginScreen").style.display = "none";
+        document.getElementById("adminPanel").style.display = "block";
+        document.getElementById("adminUserLabel").textContent = user.email;
+        startListeners();
+      } else {
+        document.getElementById("loginScreen").style.display = "block";
+        document.getElementById("adminPanel").style.display = "none";
+      }
+    });
+
+    document.querySelectorAll(".tab-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((x) => x.classList.remove("active"));
+        document.querySelectorAll(".admin-panel-tab").forEach((p) => (p.style.display = "none"));
+        b.classList.add("active");
+        document.getElementById(b.dataset.panel).style.display = "block";
+      });
+    });
+
+    // Kitchen ON / OFF
+    document.getElementById("setKitchenOn").addEventListener("click", async () => {
+      await setDoc(doc(db, "settings", "store"), { kitchenOpen: true }, { merge: true });
+      showToast("Kitchen OPEN kar diya gaya!");
+    });
+
+    document.getElementById("setKitchenOff").addEventListener("click", async () => {
+      await setDoc(doc(db, "settings", "store"), { kitchenOpen: false }, { merge: true });
+      showToast("Kitchen OFF kar diya gaya!");
+    });
+
+    // Master Website LIVE / OFF
+    document.getElementById("siteLiveBtn").addEventListener("click", async () => {
+      await setDoc(doc(db, "settings", "store"), { siteActive: true }, { merge: true });
+      showToast("Website LIVE kar di gayi!");
+    });
+
+    document.getElementById("siteShutdownBtn").addEventListener("click", async () => {
+      await setDoc(doc(db, "settings", "store"), { siteActive: false }, { merge: true });
+      showToast("Website OFF / Maintenance mode mein kar di gayi!");
+    });
+
+    async function uploadFile(inputId, folder) {
+      const f = document.getElementById(inputId).files?.[0];
+      if (!f) return null;
+      const r = ref(storage, `${folder}/${Date.now()}_${f.name}`);
+      await uploadBytes(r, f);
+      return await getDownloadURL(r);
+    }
+
+    let started = false;
+    function startListeners() {
+      if (started) return;
+      started = true;
+
+      onSnapshot(doc(db, "settings", "store"), (snap) => {
+        const d = snap.exists() ? snap.data() : {};
+        store.kitchenOpen = d.kitchenOpen !== false;
+        const title = document.getElementById("kitchenStateTitle");
+        const onBtn = document.getElementById("setKitchenOn");
+        const offBtn = document.getElementById("setKitchenOff");
+
+        if (store.kitchenOpen) {
+          title.textContent = "KITCHEN IS OPEN";
+          title.style.color = "var(--green)";
+          onBtn.classList.remove("dim");
+          offBtn.classList.add("dim");
+        } else {
+          title.textContent = "KITCHEN IS CLOSED";
+          title.style.color = "var(--red)";
+          onBtn.classList.add("dim");
+          offBtn.classList.remove("dim");
+        }
+
+        if (d.featuredAd) {
+          document.getElementById("adRibbon").value = d.featuredAd.ribbon || "";
+          document.getElementById("adTitle").value = d.featuredAd.title || "";
+          document.getElementById("adDesc").value = d.featuredAd.desc || "";
+          document.getElementById("adPrice").value = d.featuredAd.price || "";
+          document.getElementById("adOldPrice").value = d.featuredAd.oldPrice || "";
+          document.getElementById("adImgUrl").value = d.featuredAd.image || "";
+          document.getElementById("adProductSelect").value = d.featuredAd.productId || "";
+        }
+        if (d.tickerText) {
+          document.getElementById("tickerText").value = d.tickerText;
+        }
+        if (d.whatsappNumber) document.getElementById("cfgWhatsApp").value = d.whatsappNumber;
+        if (d.helplineNumber) document.getElementById("cfgHelpline").value = d.helplineNumber;
+        if (d.minOrderAmount != null) document.getElementById("cfgMinOrder").value = d.minOrderAmount;
+        if (d.deliveryFee != null) document.getElementById("cfgDeliveryFee").value = d.deliveryFee;
+        if (d.nameLabel) document.getElementById("cfgNameLabel").value = d.nameLabel;
+        if (d.mobileLabel) document.getElementById("cfgMobileLabel").value = d.mobileLabel;
+        document.getElementById("cfgShowAd").checked = d.showAd !== false;
+        document.getElementById("cfgShowCategories").checked = d.showCategories !== false;
+        document.getElementById("cfgShowBestsellers").checked = d.showBestsellers !== false;
+      });
+
+      onSnapshot(query(collection(db, "categories"), orderBy("name")), (snap) => {
+        store.categories = snap.docs.map((x) => ({ id: x.id, ...x.data() }));
+        renderCatSelect();
+        renderCatList();
+        renderProductList();
+      });
+
+      onSnapshot(query(collection(db, "products"), orderBy("sortOrder", "asc")), (snap) => {
+        store.products = snap.docs.map((x, idx) => ({ id: x.id, sortOrder: x.data().sortOrder ?? idx, ...x.data() }));
+        store.products.sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
+        renderProductList();
+        renderAdProductSelect();
+      });
+
+      onSnapshot(collection(db, "coupons"), (snap) => {
+        store.coupons = snap.docs.map((x) => ({ id: x.id, ...x.data() }));
+        renderCouponsList();
+      });
+
+      onSnapshot(collection(db, "customBlocks"), (snap) => {
+        store.customBlocks = snap.docs.map((x) => ({ id: x.id, ...x.data() }));
+        renderCustomBlocksList();
+      });
+    }
+
+    function renderCatSelect() {
+      const sel = document.getElementById("pCategory");
+      sel.innerHTML = store.categories.length
+        ? store.categories.map((c) => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("")
+        : `<option value="">Pehle Category banayein</option>`;
+    }
+
+    function renderAdProductSelect() {
+      const sel = document.getElementById("adProductSelect");
+      const curVal = sel.value;
+      sel.innerHTML = `<option value="">-- Koi item select karein --</option>` +
+        store.products.map((p) => `<option value="${esc(p.id)}">${esc(p.name)} (₹${p.price})</option>`).join("");
+      if (curVal) sel.value = curVal;
+    }
+
+    // Category Add / Delete
+    document.getElementById("catForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("cName").value.trim();
+      const image = document.getElementById("cImgUrl").value.trim() || FALLBACK;
+      await addDoc(collection(db, "categories"), { name, image });
+      document.getElementById("catForm").reset();
+      showToast("Category add ho gayi!");
+    });
+
+    function renderCatList() {
+      const el = document.getElementById("adminCatList");
+      el.innerHTML = store.categories.map((c) => `
+        <div class="item-row">
+          <div class="item-left">
+            <img src="${esc(c.image || FALLBACK)}" class="item-thumb" alt="" />
+            <strong>${esc(c.name)}</strong>
+          </div>
+          <button type="button" class="btn btn-del del-c" data-id="${esc(c.id)}">Delete</button>
+        </div>
+      `).join("");
+
+      el.querySelectorAll(".del-c").forEach((b) => {
+        b.addEventListener("click", async () => {
+          await deleteDoc(doc(db, "categories", b.dataset.id));
+          showToast("Category hata di gayi.");
+        });
+      });
+    }
+
+    // Product Add / Edit / Delete / Reorder
+    document.getElementById("productForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const editId = document.getElementById("editProdId").value;
+      const name = document.getElementById("pName").value.trim();
+      const sub = document.getElementById("pSub").value.trim();
+      const cat = document.getElementById("pCategory").value;
+      const price = Number(document.getElementById("pPrice").value);
+      let img = document.getElementById("pImgUrl").value.trim() || FALLBACK;
+      const available = document.getElementById("pAvailable").checked;
+      const popular = document.getElementById("pPopular").checked;
+
+      const btn = document.getElementById("saveProdBtn");
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+
+      try {
+        const uploaded = await uploadFile("pImgFile", "products");
+        if (uploaded) img = uploaded;
+
+        if (editId) {
+          await updateDoc(doc(db, "products", editId), { name, sub, cat, price, img, available, popular });
+          showToast("Product update ho gaya!");
+        } else {
+          const nextOrder = store.products.length;
+          await addDoc(collection(db, "products"), {
+            name, sub, cat, price, img, available, popular,
+            sortOrder: nextOrder,
+            createdAt: serverTimestamp()
+          });
+          showToast("Naya product add ho gaya!");
+        }
+        resetProdForm();
+      } catch (err) {
+        showToast("Error: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save Product";
+      }
+    });
+
+    function resetProdForm() {
+      document.getElementById("editProdId").value = "";
+      document.getElementById("productForm").reset();
+      document.getElementById("pAvailable").checked = true;
+      document.getElementById("prodFormHeading").textContent = "Add New Product";
+      document.getElementById("cancelProdEditBtn").style.display = "none";
+    }
+
+    document.getElementById("cancelProdEditBtn").addEventListener("click", resetProdForm);
+
+    async function saveReorderedList(newList) {
+      const batch = writeBatch(db);
+      newList.forEach((item, idx) => {
+        batch.update(doc(db, "products", item.id), { sortOrder: idx });
+      });
+      await batch.commit();
+      showToast("Product position save ho gayi!");
+    }
+
+    function renderProductList() {
+      const listEl = document.getElementById("adminProductList");
+      if (store.products.length === 0) {
+        listEl.innerHTML = `<p style="color:var(--muted);">Abhi koi product nahi hai.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = store.products.map((p, idx) => {
+        const catObj = store.categories.find((c) => c.id === p.cat);
+        return `
+          <div class="item-row" draggable="true" data-id="${esc(p.id)}" data-idx="${idx}">
+            <div class="item-left">
+              <strong style="color:var(--muted); min-width:22px;">#${idx + 1}</strong>
+              <img src="${esc(p.img || FALLBACK)}" class="item-thumb" alt="" onerror="this.src='${FALLBACK}'" />
+              <div>
+                <div style="font-weight:700; font-size:0.92rem;">${esc(p.name)} — ₹${p.price}</div>
+                <small style="color:var(--muted);">${esc(catObj ? catObj.name : p.cat)} • ${esc(p.sub || "")}</small>
+              </div>
+            </div>
+            <div class="item-actions">
+              <button type="button" class="btn btn-light move-up" data-idx="${idx}" ${idx === 0 ? "disabled" : ""}>&uarr; Up</button>
+              <button type="button" class="btn btn-light move-down" data-idx="${idx}" ${idx === store.products.length - 1 ? "disabled" : ""}>&darr; Down</button>
+              <button type="button" class="btn ${p.available !== false ? "btn-ok" : "btn-del"} toggle-avail" data-id="${esc(p.id)}" data-av="${p.available !== false}">
+                ${p.available !== false ? "In Stock" : "Out of Stock"}
+              </button>
+              <button type="button" class="btn btn-light edit-p" data-id="${esc(p.id)}">Edit</button>
+              <button type="button" class="btn btn-del del-p" data-id="${esc(p.id)}">Delete</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      listEl.querySelectorAll(".move-up").forEach((b) => {
+        b.addEventListener("click", async () => {
+          const i = Number(b.dataset.idx);
+          if (i <= 0) return;
+          const arr = [...store.products];
+          [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]];
+          await saveReorderedList(arr);
+        });
+      });
+
+      listEl.querySelectorAll(".move-down").forEach((b) => {
+        b.addEventListener("click", async () => {
+          const i = Number(b.dataset.idx);
+          if (i >= store.products.length - 1) return;
+          const arr = [...store.products];
+          [arr[i], arr[i + 1]] = [arr[i + 1], arr[i]];
+          await saveReorderedList(arr);
+        });
+      });
+
+      let draggedIdx = null;
+      listEl.querySelectorAll(".item-row").forEach((row) => {
+        row.addEventListener("dragstart", () => {
+          draggedIdx = Number(row.dataset.idx);
+          row.classList.add("dragging");
+        });
+        row.addEventListener("dragend", () => row.classList.remove("dragging"));
+        row.addEventListener("dragover", (e) => e.preventDefault());
+        row.addEventListener("drop", async () => {
+          const targetIdx = Number(row.dataset.idx);
+          if (draggedIdx === null || draggedIdx === targetIdx) return;
+          const arr = [...store.products];
+          const [moved] = arr.splice(draggedIdx, 1);
+          arr.splice(targetIdx, 0, moved);
+          draggedIdx = null;
+          await saveReorderedList(arr);
+        });
+      });
+
+      listEl.querySelectorAll(".toggle-avail").forEach((b) => {
+        b.addEventListener("click", async () => {
+          const cur = b.dataset.av === "true";
+          await updateDoc(doc(db, "products", b.dataset.id), { available: !cur });
+          showToast("Stock status badal diya gaya.");
+        });
+      });
+
+      listEl.querySelectorAll(".edit-p").forEach((b) => {
+        b.addEventListener("click", () => {
+          const p = store.products.find((x) => x.id === b.dataset.id);
+          if (!p) return;
+          document.getElementById("editProdId").value = p.id;
+          document.getElementById("pName").value = p.name;
+          document.getElementById("pSub").value = p.sub || "";
+          document.getElementById("pCategory").value = p.cat || "";
+          document.getElementById("pPrice").value = p.price;
+          document.getElementById("pImgUrl").value = p.img || "";
+          document.getElementById("pAvailable").checked = p.available !== false;
+          document.getElementById("pPopular").checked = Boolean(p.popular);
+          document.getElementById("prodFormHeading").textContent = "Edit Product";
+          document.getElementById("cancelProdEditBtn").style.display = "inline-block";
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      listEl.querySelectorAll(".del-p").forEach((b) => {
+        b.addEventListener("click", async () => {
+          if (!confirm("Kya aap is product ko hatana chahte hain?")) return;
+          await deleteDoc(doc(db, "products", b.dataset.id));
+          showToast("Product delete kar diya gaya.");
+        });
+      });
+    }
+
+    // Coupons with Start & End Date + Time
+    document.getElementById("couponForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const code = document.getElementById("cpCode").value.trim().toUpperCase();
+      const type = document.getElementById("cpType").value;
+      const value = Number(document.getElementById("cpValue").value);
+      const minOrder = Number(document.getElementById("cpMinOrder").value) || 0;
+      const startAt = new Date(document.getElementById("cpStartDt").value).getTime();
+      const endAt = new Date(document.getElementById("cpEndDt").value).getTime();
+
+      if (!code || isNaN(startAt) || isNaN(endAt) || endAt <= startAt) {
+        showToast("Sahi code aur start/end date-time dalein.");
+        return;
+      }
+
+      await addDoc(collection(db, "coupons"), {
+        code, type, value, minOrder, startAt, endAt, active: true
+      });
+      document.getElementById("couponForm").reset();
+      showToast(`Coupon ${code} save ho gaya!`);
+    });
+
+    function renderCouponsList() {
+      const el = document.getElementById("adminCouponList");
+      if (!store.coupons.length) {
+        el.innerHTML = `<p style="color:var(--muted);">Abhi koi coupon nahi hai.</p>`;
+        return;
+      }
+      const now = Date.now();
+      el.innerHTML = store.coupons.map((c) => {
+        const isLive = c.active !== false && now >= c.startAt && now <= c.endAt;
+        return `
+          <div class="item-row">
+            <div>
+              <strong>${esc(c.code)}</strong> — ${c.type === "percent" ? `${c.value}% OFF` : `₹${c.value} OFF`} (Min ₹${c.minOrder || 0})
+              <span class="btn ${isLive ? "btn-ok" : "btn-light"}" style="padding:3px 8px; margin-left:6px;">
+                ${isLive ? "LIVE NOW" : "Scheduled / Expired"}
+              </span><br>
+              <small style="color:var(--muted);">
+                From: ${new Date(c.startAt).toLocaleString()} &rarr; To: ${new Date(c.endAt).toLocaleString()}
+              </small>
+            </div>
+            <button type="button" class="btn btn-del del-cp" data-id="${esc(c.id)}">Delete</button>
+          </div>
+        `;
+      }).join("");
+
+      el.querySelectorAll(".del-cp").forEach((b) => {
+        b.addEventListener("click", async () => {
+          await deleteDoc(doc(db, "coupons", b.dataset.id));
+          showToast("Coupon hata diya gaya.");
+        });
+      });
+    }
+
+    // Top Poster & Ticker
+    document.getElementById("adForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      let image = document.getElementById("adImgUrl").value.trim() || FALLBACK;
+      const uploaded = await uploadFile("adImgFile", "posters");
+      if (uploaded) image = uploaded;
+
+      const featuredAd = {
+        ribbon: document.getElementById("adRibbon").value.trim() || "SPECIAL OFFER",
+        title: document.getElementById("adTitle").value.trim(),
+        desc: document.getElementById("adDesc").value.trim(),
+        productId: document.getElementById("adProductSelect").value,
+        price: Number(document.getElementById("adPrice").value) || 0,
+        oldPrice: Number(document.getElementById("adOldPrice").value) || 0,
+        image
+      };
+      const tickerText = document.getElementById("tickerText").value.trim();
+
+      await setDoc(doc(db, "settings", "store"), { featuredAd, tickerText }, { merge: true });
+      showToast("Top Poster aur Offer Line website par live ho gayi!");
+    });
+
+    // Master Settings
+    document.getElementById("masterSettingsForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      await setDoc(doc(db, "settings", "store"), {
+        whatsappNumber: document.getElementById("cfgWhatsApp").value.trim() || "919627563194",
+        helplineNumber: document.getElementById("cfgHelpline").value.trim() || "9186860512",
+        minOrderAmount: Number(document.getElementById("cfgMinOrder").value) || 99,
+        deliveryFee: Number(document.getElementById("cfgDeliveryFee").value) ?? 19,
+        nameLabel: document.getElementById("cfgNameLabel").value.trim(),
+        mobileLabel: document.getElementById("cfgMobileLabel").value.trim(),
+        showAd: document.getElementById("cfgShowAd").checked,
+        showCategories: document.getElementById("cfgShowCategories").checked,
+        showBestsellers: document.getElementById("cfgShowBestsellers").checked
+      }, { merge: true });
+      showToast("Master Site Settings save ho gayi!");
+    });
+
+    // Custom Blocks
+    document.getElementById("customBlockForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const title = document.getElementById("cbTitle").value.trim();
+      const text = document.getElementById("cbText").value.trim();
+      await addDoc(collection(db, "customBlocks"), { title, text });
+      document.getElementById("customBlockForm").reset();
+      showToast("Custom section add ho gaya!");
+    });
+
+    function renderCustomBlocksList() {
+      const el = document.getElementById("adminCustomBlocksList");
+      el.innerHTML = store.customBlocks.map((b) => `
+        <div class="item-row">
+          <div><strong>${esc(b.title)}</strong><br><small style="color:var(--muted);">${esc(b.text)}</small></div>
+          <button type="button" class="btn btn-del del-cb" data-id="${esc(b.id)}">Delete</button>
+        </div>
+      `).join("");
+
+      el.querySelectorAll(".del-cb").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          await deleteDoc(doc(db, "customBlocks", btn.dataset.id));
+          showToast("Section hata diya gaya.");
+        });
+      });
+    }
+  </script>
 </body>
 </html>
