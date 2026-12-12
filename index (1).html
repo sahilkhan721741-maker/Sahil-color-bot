@@ -1,0 +1,2128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MANGALO | Shikarpur Food, Snacks &amp; Cold Drinks Delivery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F7FB;
+      --surface: #FFFFFF;
+      --primary: #E23744;
+      --primary-dark: #C42330;
+      --secondary: #161922;
+      --accent: #FF8A00;
+      --star: #F59E0B;
+      --green: #16A34A;
+      --green-bg: #DCFCE7;
+      --red: #DC2626;
+      --red-bg: #FEE2E2;
+      --text: #161922;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --radius: 16px;
+      --shadow: 0 6px 20px rgba(22, 25, 34, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 96px;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .display-font {
+      font-family: 'Outfit', sans-serif;
+    }
+
+    /* Emergency Website Off Screen (Controlled by Admin) */
+    #siteShutdownScreen {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: #161922;
+      color: #FFFFFF;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+    }
+
+    #siteShutdownScreen.active {
+      display: flex;
+    }
+
+    /* Top Moving Announcement Ticker */
+    .ticker-bar {
+      background: var(--secondary);
+      color: #FFF;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 7px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .ticker-track {
+      display: inline-block;
+      padding-left: 100%;
+      animation: tickerMove 24s linear infinite;
+      color: #FDE047;
+    }
+
+    .ticker-track span {
+      margin-right: 42px;
+    }
+
+    @keyframes tickerMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* Sticky Header with Custom MANGALO Logo */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--secondary);
+      cursor: pointer;
+    }
+
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #E23744 0%, #FF7A00 100%);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(226, 55, 68, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-title-wrap h1 {
+      font-size: 1.42rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      background: linear-gradient(90deg, #161922 0%, #E23744 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-title-wrap small {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+      margin-top: 2px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .kitchen-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .kitchen-pill.open {
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid #86EFAC;
+    }
+
+    .kitchen-pill.closed {
+      background: var(--red-bg);
+      color: var(--red);
+      border: 1px solid #FCA5A5;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .closed-alert-bar {
+      background: var(--red-bg);
+      color: var(--red);
+      text-align: center;
+      padding: 9px 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      border-bottom: 1px solid #FCA5A5;
+      display: none;
+    }
+
+    .cart-top-btn {
+      background: var(--secondary);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 8px 13px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .cart-badge {
+      background: var(--primary);
+      color: #fff;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    /* TOP RECTANGULAR FEATURED AD / OFFER POSTER BOX */
+    .featured-ad-box {
+      margin-top: 14px;
+      background: linear-gradient(135deg, #161922 0%, #272C3A 100%);
+      border: 2px solid #FF8A00;
+      border-radius: 18px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr;
+      box-shadow: 0 10px 26px rgba(22, 25, 34, 0.14);
+      position: relative;
+    }
+
+    @media (min-width: 640px) {
+      .featured-ad-box {
+        grid-template-columns: 1.25fr 1fr;
+        align-items: center;
+      }
+    }
+
+    .ad-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0F172A;
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      .ad-media {
+        height: 100%;
+        min-height: 210px;
+        aspect-ratio: auto;
+      }
+    }
+
+    .ad-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .ad-tag-ribbon {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: #FF8A00;
+      color: #161922;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .ad-details {
+      padding: 16px 18px;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .ad-details h2 {
+      font-size: clamp(1.2rem, 3.4vw, 1.65rem);
+      line-height: 1.18;
+      color: #FFFFFF;
+    }
+
+    .ad-details p {
+      font-size: 0.84rem;
+      color: #CBD5E1;
+    }
+
+    .ad-price-action {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .ad-price-tag {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #FDE047;
+    }
+
+    .ad-price-tag small {
+      font-size: 0.78rem;
+      color: #94A3B8;
+      text-decoration: line-through;
+      margin-left: 5px;
+      font-weight: 500;
+    }
+
+    .ad-order-btn {
+      background: linear-gradient(135deg, #E23744 0%, #FF6B00 100%);
+      color: #fff;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(226, 55, 68, 0.35);
+    }
+
+    /* Extra Admin Custom Blocks */
+    .custom-blocks-wrap {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .custom-block-card {
+      background: #FFFBEB;
+      border: 1.5px solid #FCD34D;
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Global Home Search */
+    .search-wrap {
+      margin: 16px 0 6px;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 13px 42px 13px 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      font-size: 0.92rem;
+      font-weight: 500;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #E2E8F0;
+      border: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      font-weight: 700;
+    }
+
+    /* Section Headings */
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 20px 0 12px;
+    }
+
+    .sec-head h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .sec-head span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Category Cards Grid */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .cat-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    }
+
+    .cat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cat-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+    }
+
+    .cat-img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #EEF2F6;
+    }
+
+    .cat-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cat-body {
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cat-body h4 {
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    /* Product Grid (2 Columns Mobile) */
+    .prod-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 11px;
+    }
+
+    @media (min-width: 720px) {
+      .prod-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    }
+
+    @media (min-width: 1024px) {
+      .prod-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .prod-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+    }
+
+    .prod-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #F1F5F9;
+      overflow: hidden;
+    }
+
+    .prod-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .oos-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .oos-tag {
+      background: var(--red);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.04em;
+    }
+
+    .diet-dot {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 18px;
+      height: 18px;
+      background: #fff;
+      border-radius: 4px;
+      display: grid;
+      place-items: center;
+      border: 1.5px solid var(--green);
+    }
+
+    .diet-dot span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .diet-dot.nonveg { border-color: var(--red); }
+    .diet-dot.nonveg span { background: var(--red); }
+
+    .tag-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: var(--secondary);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 6px;
+    }
+
+    .prod-info {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .prod-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.28;
+      color: var(--text);
+    }
+
+    .prod-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .rating-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 5px;
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      color: #92400E;
+      padding: 3px 8px;
+      border-radius: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      width: fit-content;
+    }
+
+    .rating-pill-btn .star-ico {
+      color: var(--star);
+      font-size: 0.82rem;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 5px;
+    }
+
+    .prod-price {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--secondary);
+    }
+
+    .avail-tag {
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--green);
+      background: var(--green-bg);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .avail-tag.out {
+      color: var(--red);
+      background: var(--red-bg);
+    }
+
+    .card-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .qty-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #F1F5F9;
+      border-radius: 9px;
+      padding: 3px;
+    }
+
+    .qty-box button {
+      width: 28px;
+      height: 26px;
+      border: none;
+      background: #fff;
+      border-radius: 7px;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      color: var(--secondary);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .qty-box button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .qty-box span {
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+
+    .add-btn {
+      width: 100%;
+      padding: 9px;
+      border: none;
+      border-radius: 9px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .add-btn:hover:not(:disabled) { background: var(--primary-dark); }
+    .add-btn:disabled { background: #CBD5E1; color: #475569; cursor: not-allowed; }
+
+    .page-view { animation: pageIn 0.22s ease; }
+
+    @keyframes pageIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .cat-page-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .cat-top-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .back-btn {
+      background: var(--secondary);
+      color: #fff;
+      border: none;
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    /* Product Rating Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      z-index: 75;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .rating-modal {
+      background: var(--surface);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 400px;
+      padding: 22px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+      text-align: center;
+      position: relative;
+    }
+
+    .modal-close-x {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: #F1F5F9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .star-row-pick {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 16px 0;
+    }
+
+    .pick-star {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #F8FAFC;
+      font-size: 1.5rem;
+      color: #CBD5E1;
+      cursor: pointer;
+      transition: transform 0.12s ease, all 0.15s ease;
+    }
+
+    .pick-star.active {
+      color: var(--star);
+      border-color: var(--star);
+      background: #FFFBEB;
+      transform: scale(1.06);
+    }
+
+    .thank-you-card {
+      background: #ECFDF5;
+      border: 1.5px solid #6EE7B7;
+      color: #065F46;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    /* ROUND FLOATING WHATSAPP HELPLINE BUTTON
+       Pops out when scrolling; tucks inward to side edge while viewing items */
+    .wa-circle-float {
+      position: fixed;
+      right: 14px;
+      bottom: 84px;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      z-index: 45;
+      background: #16A34A;
+      color: #fff;
+      text-decoration: none;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 22px rgba(22, 163, 74, 0.38);
+      border: 2px solid #FFFFFF;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    .wa-circle-float.pop-out {
+      transform: translateX(0) scale(1.08);
+    }
+
+    .wa-circle-float.tucked-edge {
+      transform: translateX(34px) scale(0.92);
+      opacity: 0.72;
+    }
+
+    /* Bottom Sticky Cart Bar */
+    .bottom-cart-bar {
+      position: fixed;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--primary);
+      color: #fff;
+      padding: 13px 16px;
+      border-radius: 15px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 46;
+      box-shadow: 0 10px 26px rgba(226, 55, 68, 0.38);
+      cursor: pointer;
+    }
+
+    .bottom-cart-bar.show { display: flex; }
+
+    /* Checkout Drawer Modal */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      z-index: 60;
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .drawer-overlay.open { display: flex; }
+
+    .drawer-box {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      height: 100%;
+      overflow-y: auto;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .close-btn {
+      background: #F1F5F9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .cart-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 8px;
+    }
+
+    .coupon-box {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .bill-card {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 0.88rem;
+    }
+
+    .bill-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      color: var(--muted);
+    }
+
+    .bill-row strong { color: var(--text); }
+
+    .bill-row.discount strong { color: var(--green); }
+
+    .bill-row.grand {
+      border-top: 1.5px dashed #CBD5E1;
+      padding-top: 9px;
+      margin-top: 8px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--secondary);
+    }
+
+    .delivery-note-badge {
+      font-size: 0.76rem;
+      padding: 8px 10px;
+      border-radius: 9px;
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    .delivery-note-badge.free {
+      background: var(--green-bg);
+      color: var(--green);
+    }
+
+    .delivery-note-badge.info {
+      background: #EFF6FF;
+      color: #1D4ED8;
+    }
+
+    .delivery-note-badge.snacks-warn {
+      background: #FEF3C7;
+      color: #92400E;
+    }
+
+    .min-order-warn {
+      background: var(--red-bg);
+      color: var(--red);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    .field-group { margin-bottom: 11px; }
+
+    .field-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+
+    .field-input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .field-input.locked-area {
+      background: #ECFDF5;
+      border-color: #6EE7B7;
+      color: #065F46;
+      font-weight: 800;
+      cursor: not-allowed;
+    }
+
+    .wa-order-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: #16A34A;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.96rem;
+      cursor: pointer;
+    }
+
+    .wa-order-btn:disabled {
+      background: #94A3B8;
+      cursor: not-allowed;
+    }
+
+    .toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--secondary);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      z-index: 95;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Emergency Website Off Overlay (Controlled from Admin Panel) -->
+  <div id="siteShutdownScreen">
+    <div style="max-width: 380px;">
+      <h2 id="shutdownTitle" style="font-size: 1.7rem; margin-bottom: 10px;">MANGALO Store Paused</h2>
+      <p id="shutdownMsg" style="color: #CBD5E1; font-size: 0.92rem; line-height: 1.5;">
+        Store is temporarily offline for maintenance. Please check back shortly.
+      </p>
+    </div>
+  </div>
+
+  <!-- Top Moving Announcement Ticker -->
+  <div class="ticker-bar">
+    <div class="ticker-track" id="tickerTrack">
+      <span>Fast 30-Min Delivery in Shikarpur</span>
+      <span>Minimum Order ₹99 | Delivery ₹19</span>
+      <span>FREE Delivery on ₹699+ Orders (Excluding Snacks)</span>
+    </div>
+  </div>
+
+  <!-- Header with Custom MANGALO Logo -->
+  <header>
+    <div class="header-inner">
+      <a class="brand-logo" id="logoHomeBtn">
+        <div class="logo-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M4 18V6L12 13L20 6V18" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="12" cy="18" r="2" fill="#FDE047"/>
+          </svg>
+        </div>
+        <div class="brand-title-wrap">
+          <h1 id="headerBrandTitle">MANGALO</h1>
+          <small id="headerBrandSub">Shikarpur Express Delivery</small>
+        </div>
+      </a>
+
+      <div class="header-right">
+        <div id="kitchenPill" class="kitchen-pill open">
+          <span class="pulse-dot"></span>
+          <span id="kitchenPillText">KITCHEN OPEN</span>
+        </div>
+        <button type="button" class="cart-top-btn" id="openCartTopBtn">
+          <span>Cart</span>
+          <span class="cart-badge" id="topCartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="closedAlertBar" class="closed-alert-bar">
+    Kitchen is currently CLOSED. Ordering on WhatsApp is temporarily paused.
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <main class="container">
+    <!-- HOME PAGE VIEW -->
+    <div id="homePageView" class="page-view">
+
+      <!-- TOP RECTANGULAR ADVERTISEMENT / SPECIAL OFFER POSTER BOX -->
+      <section class="featured-ad-box" id="featuredAdBox">
+        <div class="ad-media">
+          <span class="ad-tag-ribbon" id="adRibbonText">TODAY'S HOT OFFER</span>
+          <img id="adPosterImage" src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=900&q=80" alt="Featured Offer" />
+        </div>
+        <div class="ad-details">
+          <h2 id="adOfferTitle">Maharaja Double Decker Burger</h2>
+          <p id="adOfferDesc">Double crispy patty, extra melted cheese &amp; special spicy sauce in Shikarpur.</p>
+          <div class="ad-price-action">
+            <div class="ad-price-tag">
+              ₹<span id="adOfferPrice">130</span>
+              <small id="adOfferOldPrice">₹170</small>
+            </div>
+            <button type="button" class="ad-order-btn" id="adOrderNowBtn">
+              Order Now &rarr;
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Admin-Added Extra Custom Feature Blocks -->
+      <div id="customBlocksWrap" class="custom-blocks-wrap"></div>
+
+      <!-- Global Search Bar -->
+      <div class="search-wrap">
+        <input type="search" id="globalSearchInput" class="search-input" placeholder="Search Burger, Pizza, Momos, Snacks, Cold Drinks..." />
+        <button type="button" id="clearGlobalSearch" class="search-clear">&times;</button>
+      </div>
+
+      <!-- Global Search Results -->
+      <section id="globalSearchSection" style="display: none;">
+        <div class="sec-head">
+          <h3>Search Results</h3>
+          <span id="globalSearchCount">0 items</span>
+        </div>
+        <div class="prod-grid" id="globalSearchGrid"></div>
+      </section>
+
+      <!-- Main Home Categories & Bestsellers -->
+      <div id="homeMainContent">
+        <section>
+          <div class="sec-head">
+            <h3>Explore Categories</h3>
+            <span>Tap any category to open menu</span>
+          </div>
+          <div class="cat-grid" id="categoryCardsGrid"></div>
+        </section>
+
+        <section>
+          <div class="sec-head">
+            <h3>Shikarpur Bestsellers</h3>
+            <span>Tap star badge to rate any item</span>
+          </div>
+          <div class="prod-grid" id="popularProductsGrid"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- SEPARATE CATEGORY PAGE VIEW -->
+    <div id="categoryPageView" class="page-view" style="display: none;">
+      <div class="cat-page-header">
+        <div class="cat-top-row">
+          <button type="button" class="back-btn" id="backHomeBtn">&larr; Back</button>
+          <div>
+            <h2 id="catPageTitle" style="font-size: 1.35rem; line-height: 1.1;">Category</h2>
+            <small id="catPageSubtitle" style="color: var(--muted); font-weight: 600;"></small>
+          </div>
+        </div>
+        <div class="search-wrap" style="margin: 0;">
+          <input type="search" id="catSearchInput" class="search-input" placeholder="Search inside this category..." />
+        </div>
+      </div>
+
+      <div class="prod-grid" id="catProductsGrid" style="margin-top: 14px;"></div>
+    </div>
+  </main>
+
+  <!-- Product Star Rating Modal (One-time rating per device per product + Thank You message) -->
+  <div id="ratingModalBackdrop" class="modal-backdrop">
+    <div class="rating-modal">
+      <button type="button" id="closeRatingModalBtn" class="modal-close-x" aria-label="Close">&times;</button>
+      <span style="font-size: 0.72rem; font-weight: 800; color: var(--primary); text-transform: uppercase;">Rate This Dish</span>
+      <h3 id="rateModalProdName" style="font-size: 1.25rem; margin-top: 4px;">Product Name</h3>
+      <p id="rateModalAvgText" style="font-size: 0.82rem; color: var(--muted); margin-top: 2px;">Average Rating: 5.0 ★</p>
+
+      <div id="ratingInputArea">
+        <div class="star-row-pick" id="starPickRow">
+          <button type="button" class="pick-star active" data-val="1">★</button>
+          <button type="button" class="pick-star active" data-val="2">★</button>
+          <button type="button" class="pick-star active" data-val="3">★</button>
+          <button type="button" class="pick-star active" data-val="4">★</button>
+          <button type="button" class="pick-star active" data-val="5">★</button>
+        </div>
+        <button type="button" id="submitProductRatingBtn" class="add-btn" style="padding: 12px; font-size: 0.92rem;">
+          Submit Rating
+        </button>
+      </div>
+
+      <div id="ratingThankYouArea" class="thank-you-card" style="display: none;">
+        🙏 नमस्ते! आपका रेटिंग देने के लिए दिल से बहुत-बहुत धन्यवाद। आपका फीडबैक हमारे लिए बेहद कीमती है!
+      </div>
+    </div>
+  </div>
+
+  <!-- Round Floating WhatsApp Helpline Button -->
+  <a id="waHelplineCircle" href="https://wa.me/919627563194?text=Hello%20MANGALO%20Helpdesk" target="_blank" rel="noopener" class="wa-circle-float tucked-edge" aria-label="WhatsApp Helpline">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.07c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.15-.19-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36.19 0 .39.01.56.01.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.19.72-.84.92-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/>
+    </svg>
+  </a>
+
+  <!-- Bottom Sticky Cart Bar -->
+  <div id="bottomCartBar" class="bottom-cart-bar">
+    <div>
+      <strong id="barItemCount">0 Items</strong>
+      <span style="margin: 0 6px; opacity: 0.75;">|</span>
+      <strong id="barItemTotal">₹0</strong>
+    </div>
+    <strong>View Cart &amp; Order &rarr;</strong>
+  </div>
+
+  <!-- Slide-over Cart, Coupon Box, Calculator & Shikarpur Order Form -->
+  <div id="cartDrawer" class="drawer-overlay">
+    <div class="drawer-box">
+      <div class="drawer-top">
+        <h3>Your Order &amp; Bill</h3>
+        <button type="button" class="close-btn" id="closeCartBtn">&times;</button>
+      </div>
+
+      <div id="drawerClosedWarning" style="display: none; background: var(--red-bg); color: var(--red); padding: 10px; border-radius: 10px; font-size: 0.82rem; font-weight: 700;">
+        Kitchen is currently CLOSED. Ordering is paused.
+      </div>
+
+      <div id="cartItemsList"></div>
+
+      <div id="checkoutFormWrap" style="display: none;">
+        <!-- Coupon Code Box (Validated against Admin Start/End Date & Time) -->
+        <div class="coupon-box">
+          <input type="text" id="couponCodeInput" class="field-input" placeholder="Coupon code (e.g. MANGALO15)" style="text-transform: uppercase;" />
+          <button type="button" id="applyCouponBtn" class="back-btn" style="white-space: nowrap;">Apply</button>
+        </div>
+        <p id="couponStatusMsg" style="font-size: 0.78rem; font-weight: 700; margin-bottom: 10px; display: none;"></p>
+
+        <!-- Exact Bill Calculator -->
+        <div class="bill-card">
+          <div class="bill-row">
+            <span>Items Total</span>
+            <strong id="billItemsTotal">₹0.00</strong>
+          </div>
+          <div class="bill-row discount" id="discountRow" style="display: none;">
+            <span>Coupon Discount (<span id="appliedCouponLabel"></span>)</span>
+            <strong id="billDiscountAmt">-₹0.00</strong>
+          </div>
+          <div class="bill-row">
+            <span>Website Charge (<span id="webRateLabel">3</span>%)</span>
+            <strong id="billWebCharge">₹0.00</strong>
+          </div>
+          <div class="bill-row">
+            <span>Packaging Charge (<span id="packRateLabel">3</span>%)</span>
+            <strong id="billPackCharge">₹0.00</strong>
+          </div>
+          <div class="bill-row">
+            <span>Delivery Charge</span>
+            <strong id="billDeliveryCharge">₹19.00</strong>
+          </div>
+          <div class="bill-row grand">
+            <span>Grand Total</span>
+            <span id="billGrandTotal">₹0.00</span>
+          </div>
+
+          <div id="deliveryRuleStatus" class="delivery-note-badge info"></div>
+
+          <div id="minOrderWarning" class="min-order-warn" style="display: none;">
+            Minimum order ₹<span id="minOrderValText">99</span> required. Add items worth ₹<span id="minOrderDiff">0</span> more.
+          </div>
+        </div>
+
+        <form id="shikarpurOrderForm" style="margin-top: 14px;" novalidate>
+          <h4 style="margin-bottom: 10px; font-size: 1rem;">Delivery Details</h4>
+
+          <div class="field-group">
+            <label>Delivery Zone</label>
+            <input type="text" class="field-input locked-area" value="Shikarpur Only Delivery" readonly />
+          </div>
+
+          <div class="field-group">
+            <label for="custName">Your Name — अपना नाम डालें *</label>
+            <input type="text" id="custName" class="field-input" required placeholder="अपना नाम डालें" />
+          </div>
+
+          <div class="field-group">
+            <label for="custMobile">Mobile Number — अपना मोबाइल नंबर डालें *</label>
+            <input type="tel" id="custMobile" class="field-input" required placeholder="अपना मोबाइल नंबर डालें" />
+          </div>
+
+          <div class="field-group">
+            <label for="custAddress">Full Address in Shikarpur — अपना पूरा पता डालें *</label>
+            <textarea id="custAddress" class="field-input" rows="2" required placeholder="अपना पूरा पता डालें (Shikarpur)"></textarea>
+          </div>
+
+          <div class="field-group">
+            <label for="custNotes">Order Notes (Optional)</label>
+            <input type="text" id="custNotes" class="field-input" placeholder="Extra spicy, chilled drink..." />
+          </div>
+
+          <button type="submit" id="sendWhatsAppOrderBtn" class="wa-order-btn">
+            Order on WhatsApp
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      onSnapshot,
+      addDoc,
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // APNE MANGALO FIREBASE PROJECT KI CONFIG YAHAN DALEIN
+    const firebaseConfig = {
+      apiKey: "AIzaSyA7KthTaRT5LenrbEkICNmk90g2kXl7LvM",
+      authDomain: "minga-lo.firebaseapp.com",
+      projectId: "minga-lo",
+      storageBucket: "minga-lo.firebasestorage.app",
+      messagingSenderId: "206302344562",
+      appId: "1:206302344562:web:f3713711992779a7d399eb",
+      measurementId: "G-RWG97D7G88"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const FALLBACK_IMG = "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80";
+
+    const DEFAULT_AD = {
+      productId: "b4",
+      ribbon: "TODAY'S HOT OFFER",
+      title: "Maharaja Double Decker Burger",
+      desc: "Double crispy patty, extra melted cheese & special spicy sauce in Shikarpur.",
+      price: 130,
+      oldPrice: 170,
+      image: "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=900&q=80"
+    };
+
+    const DEFAULT_CATEGORIES = [
+      { id: "momos", name: "Momos", image: "https://images.unsplash.com/photo-1625220194771-7ebdea0b70b9?auto=format&fit=crop&w=700&q=80" },
+      { id: "burger", name: "Burger", image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80" },
+      { id: "pizza", name: "Pizza", image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=80" },
+      { id: "fastfood", name: "Fast Food", image: "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=700&q=80" },
+      { id: "snacks", name: "Snacks & Chocolates", image: "https://images.unsplash.com/photo-1566478989037-eec170784d0b?auto=format&fit=crop&w=700&q=80" },
+      { id: "colddrinks", name: "Cold Drinks & Cans", image: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=700&q=80" },
+      { id: "veg", name: "Veg Special", image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=80" },
+      { id: "nonveg", name: "Non-Veg Special", image: "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=700&q=80" }
+    ];
+
+    const DEFAULT_PRODUCTS = [
+      { id: "m1", cat: "momos", name: "Veg Steamed Momos (8 Pcs)", sub: "Served with spicy red chutney", price: 60, diet: "veg", popular: true, available: true, img: "https://images.unsplash.com/photo-1625220194771-7ebdea0b70b9?auto=format&fit=crop&w=600&q=80" },
+      { id: "m2", cat: "momos", name: "Paneer Fried Momos (8 Pcs)", sub: "Crispy golden fried with mayo", price: 90, diet: "veg", popular: true, available: true, img: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=600&q=80" },
+      { id: "m3", cat: "momos", name: "Kurkure Crunchy Momos (8 Pcs)", sub: "Extra crunchy outer coating", price: 110, diet: "veg", popular: false, available: true, img: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=80" },
+      { id: "m4", cat: "momos", name: "Tandoori Gravy Momos (8 Pcs)", sub: "Smoky creamy tandoori sauce", price: 120, diet: "veg", popular: false, available: true, img: "https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=600&q=80" },
+      { id: "m5", cat: "momos", name: "Chicken Steamed Momos (8 Pcs)", sub: "Juicy minced chicken filling", price: 90, diet: "nonveg", popular: false, available: true, img: "https://images.unsplash.com/photo-1496116218417-1a781b1c416c?auto=format&fit=crop&w=600&q=80" },
+      { id: "b1", cat: "burger", name: "Classic Aloo Tikki Burger", sub: "Crispy herb patty & tangy sauce", price: 50, diet: "veg", popular: true, available: true, img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80" },
+      { id: "b2", cat: "burger", name: "Double Cheese Veg Burger", sub: "Loaded mozzarella & cheddar slice", price: 85, diet: "veg", popular: true, available: true, img: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=80" },
+      { id: "b3", cat: "burger", name: "Spicy Paneer King Burger", sub: "Grilled paneer slab & peri-peri", price: 105, diet: "veg", popular: false, available: true, img: "https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=600&q=80" },
+      { id: "b4", cat: "burger", name: "Maharaja Double Decker Burger", sub: "2 patties, cheese & jalapenos", price: 130, diet: "veg", popular: false, available: true, img: "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=600&q=80" },
+      { id: "b5", cat: "burger", name: "Crispy Chicken Zinger Burger", sub: "Crunchy fried chicken fillet", price: 120, diet: "nonveg", popular: false, available: true, img: "https://images.unsplash.com/photo-1615297928064-24977384d0da?auto=format&fit=crop&w=600&q=80" },
+      { id: "p1", cat: "pizza", name: "Margherita Cheese Pizza (7\")", sub: "100% real mozzarella cheese", price: 120, diet: "veg", popular: true, available: true, img: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=600&q=80" },
+      { id: "p2", cat: "pizza", name: "Farmhouse Veggie Pizza (7\")", sub: "Onion, capsicum, tomato & corn", price: 160, diet: "veg", popular: true, available: true, img: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80" },
+      { id: "p3", cat: "pizza", name: "Peppy Paneer Tikka Pizza (7\")", sub: "Spiced paneer, red paprika & cheese", price: 190, diet: "veg", popular: false, available: true, img: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80" },
+      { id: "p4", cat: "pizza", name: "Golden Corn & Cheese Pizza (7\")", sub: "Sweet corn with extra cheese burst", price: 145, diet: "veg", popular: false, available: true, img: "https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&w=600&q=80" },
+      { id: "p5", cat: "pizza", name: "BBQ Chicken Loaded Pizza (7\")", sub: "Smoky chicken chunks & cheese", price: 220, diet: "nonveg", popular: false, available: true, img: "https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=600&q=80" },
+      { id: "f1", cat: "fastfood", name: "Veg Hakka Chowmein (Full)", sub: "Street-style wok tossed noodles", price: 80, diet: "veg", popular: true, available: true, img: "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=600&q=80" },
+      { id: "f2", cat: "fastfood", name: "Peri-Peri French Fries", sub: "Crispy salted & peri-peri fries", price: 70, diet: "veg", popular: false, available: true, img: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=600&q=80" },
+      { id: "f3", cat: "fastfood", name: "Crispy Spring Rolls (6 Pcs)", sub: "Stuffed veggie rolls with dip", price: 75, diet: "veg", popular: false, available: true, img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80" },
+      { id: "f4", cat: "fastfood", name: "Chilli Paneer Dry", sub: "Cottage cheese tossed in soy chilli", price: 140, diet: "veg", popular: false, available: true, img: "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=600&q=80" },
+      { id: "f5", cat: "fastfood", name: "White Sauce Cheesy Pasta", sub: "Creamy penne pasta with herbs", price: 110, diet: "veg", popular: false, available: true, img: "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=600&q=80" },
+      { id: "s1", cat: "snacks", name: "Lay's Classic Salted / Magic Masala", sub: "Party Pack Chips", price: 20, diet: "veg", popular: false, available: true, img: "https://images.unsplash.com/photo-1566478989037-eec170784d0b?auto=format&fit=crop&w=600&q=80" },
+      { id: "s2", cat: "snacks", name: "Kurkure Masala Munch (Family Pack)", sub: "Crunchy spicy corn puffs", price: 20, diet: "veg", popular: false, available: true, img: "https://images.unsplash.com/photo-1613919113640-25732ec5e61f?auto=format&fit=crop&w=600&q=80" },
+      { id: "s3", cat: "snacks", name: "Cadbury Dairy Milk Silk", sub: "Smooth milk chocolate bar", price: 80, diet: "veg", popular: true, available: true, img: "https://images.unsplash.com/photo-1606312619070-d48b4c652a52?auto=format&fit=crop&w=600&q=80" },
+      { id: "s4", cat: "snacks", name: "Nestle KitKat 4-Finger", sub: "Crispy wafer chocolate", price: 30, diet: "veg", popular: false, available: true, img: "https://images.unsplash.com/photo-1582176604856-e824b4736522?auto=format&fit=crop&w=600&q=80" },
+      { id: "s5", cat: "snacks", name: "Doritos Nacho Cheese", sub: "Crunchy tortilla chips", price: 50, diet: "veg", popular: false, available: true, img: "https://images.unsplash.com/photo-1600952841320-db92ec4047ca?auto=format&fit=crop&w=600&q=80" },
+      { id: "s6", cat: "snacks", name: "Haldiram's Aloo Bhujia (200g)", sub: "Crispy namkeen snack", price: 55, diet: "veg", popular: false, available: true, img: "https://images.unsplash.com/photo-1599490659213-e2b9527bd087?auto=format&fit=crop&w=600&q=80" },
+      { id: "c1", cat: "colddrinks", name: "Coca-Cola Can (300ml Chilled)", sub: "Ice cold aluminum can", price: 40, diet: "veg", popular: true, available: true, img: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=600&q=80" },
+      { id: "c2", cat: "colddrinks", name: "Monster Energy Drink Can (350ml)", sub: "Original Green / Ultra White", price: 125, diet: "veg", popular: false, available: true, img: "https://images.unsplash.com/photo-1622543925917-763c34d1a86e?auto=format&fit=crop&w=600&q=80" },
+      { id: "c3", cat: "colddrinks", name: "Sting Energy Drink (250ml)", sub: "Berry blast energy booster", price: 20, diet: "veg", popular: true, available: true, img: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=600&q=80" },
+      { id: "c4", cat: "colddrinks", name: "Red Bull Energy Can (250ml)", sub: "Chilled energy drink can", price: 125, diet: "veg", popular: false, available: true, img: "https://images.unsplash.com/photo-1570526427001-9d80d114054d?auto=format&fit=crop&w=600&q=80" },
+      { id: "c5", cat: "colddrinks", name: "Sprite Bottle (750ml)", sub: "Clear lemon-lime refreshment", price: 40, diet: "veg", popular: false, available: true, img: "https://images.unsplash.com/photo-1625772299848-391b6a87d7b3?auto=format&fit=crop&w=600&q=80" },
+      { id: "c6", cat: "colddrinks", name: "Thums Up (750ml Chilled)", sub: "Strong cola taste", price: 40, diet: "veg", popular: false, available: true, img: "https://images.unsplash.com/photo-1581006852262-e4307cf6283a?auto=format&fit=crop&w=600&q=80" },
+      { id: "c7", cat: "colddrinks", name: "Maaza Mango Drink (600ml)", sub: "Thick Alphonso mango drink", price: 42, diet: "veg", popular: false, available: true, img: "https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=600&q=80" },
+      { id: "c8", cat: "colddrinks", name: "Fanta Orange (750ml)", sub: "Fruity sparkling orange", price: 40, diet: "veg", popular: false, available: true, img: "https://images.unsplash.com/photo-1624517452488-04869289c4ca?auto=format&fit=crop&w=600&q=80" },
+      { id: "v1", cat: "veg", name: "Paneer Tikka Roll", sub: "Rumali wrap with mint chutney", price: 95, diet: "veg", popular: false, available: true, img: "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=600&q=80" },
+      { id: "v2", cat: "veg", name: "Veg Grilled Club Sandwich", sub: "3-layer toasted cheese sandwich", price: 85, diet: "veg", popular: false, available: true, img: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=600&q=80" },
+      { id: "nv1", cat: "nonveg", name: "Crispy Fried Chicken Wings (6 Pcs)", sub: "Hot & spicy crunchy wings", price: 160, diet: "nonveg", popular: false, available: true, img: "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=600&q=80" },
+      { id: "nv2", cat: "nonveg", name: "Double Egg Chicken Roll", sub: "Flaky paratha stuffed with chicken", price: 110, diet: "nonveg", popular: false, available: true, img: "https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=600&q=80" }
+    ];
+
+    const state = {
+      kitchenOpen: true,
+      websiteActive: true,
+      shutdownTitle: "MANGALO Store Paused",
+      shutdownMsg: "Store is temporarily offline. Please check back later.",
+      brandTitle: "MANGALO",
+      brandSub: "Shikarpur Express Delivery",
+      whatsappNumber: "919627563194",
+      minOrder: 99,
+      deliveryCharge: 19,
+      freeDeliveryThreshold: 699,
+      webChargePct: 3,
+      packChargePct: 3,
+      featuredAd: { ...DEFAULT_AD },
+      customBlocks: [],
+      coupons: [],
+      appliedCoupon: null,
+      categories: [...DEFAULT_CATEGORIES],
+      products: [...DEFAULT_PRODUCTS],
+      ratings: [],
+      cardQty: {},
+      cart: {},
+      activeCatId: null,
+      ratingModalPid: null,
+      pickedStars: 5
+    };
+
+    function getDeviceId() {
+      const raw = [navigator.userAgent, navigator.language, screen.width, screen.height].join("|");
+      let hash = 0;
+      for (let i = 0; i < raw.length; i++) {
+        hash = ((hash << 5) - hash) + raw.charCodeAt(i);
+        hash |= 0;
+      }
+      return `dev_${Math.abs(hash)}`;
+    }
+    const DEVICE_ID = getDeviceId();
+
+    function showToast(text) {
+      const t = document.getElementById("toast");
+      t.textContent = text;
+      t.style.display = "block";
+      clearTimeout(window.__toastT);
+      window.__toastT = setTimeout(() => (t.style.display = "none"), 2600);
+    }
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Round WhatsApp button scroll pop-out / edge-tuck behavior
+    const waCircle = document.getElementById("waHelplineCircle");
+    let scrollStopTimer = null;
+    window.addEventListener("scroll", () => {
+      waCircle.classList.remove("tucked-edge");
+      waCircle.classList.add("pop-out");
+      clearTimeout(scrollStopTimer);
+      scrollStopTimer = setTimeout(() => {
+        waCircle.classList.remove("pop-out");
+        waCircle.classList.add("tucked-edge");
+      }, 900);
+    }, { passive: true });
+
+    // Real-time Firestore Sync
+    onSnapshot(doc(db, "settings", "store"), (snap) => {
+      if (snap.exists()) {
+        const d = snap.data();
+        state.kitchenOpen = d.kitchenOpen !== false;
+        state.websiteActive = d.websiteActive !== false;
+        if (d.shutdownTitle) state.shutdownTitle = d.shutdownTitle;
+        if (d.shutdownMsg) state.shutdownMsg = d.shutdownMsg;
+        if (d.brandTitle) state.brandTitle = d.brandTitle;
+        if (d.brandSub) state.brandSub = d.brandSub;
+        if (d.whatsappNumber) state.whatsappNumber = String(d.whatsappNumber).replace(/\D/g, "");
+        if (d.minOrder !== undefined) state.minOrder = Number(d.minOrder);
+        if (d.deliveryCharge !== undefined) state.deliveryCharge = Number(d.deliveryCharge);
+        if (d.freeDeliveryThreshold !== undefined) state.freeDeliveryThreshold = Number(d.freeDeliveryThreshold);
+        if (d.webChargePct !== undefined) state.webChargePct = Number(d.webChargePct);
+        if (d.packChargePct !== undefined) state.packChargePct = Number(d.packChargePct);
+        if (Array.isArray(d.customBlocks)) state.customBlocks = d.customBlocks;
+        if (Array.isArray(d.coupons)) state.coupons = d.coupons;
+        if (d.tickerText) {
+          document.getElementById("tickerTrack").innerHTML = `<span>${esc(d.tickerText)}</span>`;
+        }
+        if (d.featuredAd) {
+          state.featuredAd = { ...DEFAULT_AD, ...d.featuredAd };
+        }
+      }
+      applyStoreConfigUI();
+      updateCartUI();
+    });
+
+    onSnapshot(query(collection(db, "categories"), orderBy("name")), (snap) => {
+      state.categories = !snap.empty ? snap.docs.map((x) => ({ id: x.id, ...x.data() })) : [...DEFAULT_CATEGORIES];
+      renderCategories();
+      if (state.activeCatId) renderCategoryItems();
+    });
+
+    onSnapshot(collection(db, "products"), (snap) => {
+      state.products = !snap.empty ? snap.docs.map((x) => ({ id: x.id, ...x.data() })).sort((a,b) => Number(a.sortOrder || 0) - Number(b.sortOrder || 0)) : [...DEFAULT_PRODUCTS];
+      renderPopular();
+      renderGlobalSearch();
+      if (state.activeCatId) renderCategoryItems();
+      updateCartUI();
+    });
+
+    onSnapshot(collection(db, "productRatings"), (snap) => {
+      state.ratings = snap.docs.map((x) => x.data());
+      renderPopular();
+      renderGlobalSearch();
+      if (state.activeCatId) renderCategoryItems();
+    });
+
+    function applyStoreConfigUI() {
+      document.getElementById("siteShutdownScreen").classList.toggle("active", !state.websiteActive);
+      document.getElementById("shutdownTitle").textContent = state.shutdownTitle;
+      document.getElementById("shutdownMsg").textContent = state.shutdownMsg;
+
+      document.getElementById("headerBrandTitle").textContent = state.brandTitle;
+      document.getElementById("headerBrandSub").textContent = state.brandSub;
+      waCircle.href = `https://wa.me/${state.whatsappNumber}?text=${encodeURIComponent("Hello " + state.brandTitle + ", I need help.")}`;
+      document.getElementById("sendWhatsAppOrderBtn").textContent = `Order on WhatsApp (+${state.whatsappNumber})`;
+
+      document.getElementById("webRateLabel").textContent = state.webChargePct;
+      document.getElementById("packRateLabel").textContent = state.packChargePct;
+      document.getElementById("minOrderValText").textContent = state.minOrder;
+
+      const pill = document.getElementById("kitchenPill");
+      const txt = document.getElementById("kitchenPillText");
+      const alertBar = document.getElementById("closedAlertBar");
+      const drawerWarn = document.getElementById("drawerClosedWarning");
+      const orderBtn = document.getElementById("sendWhatsAppOrderBtn");
+
+      if (state.kitchenOpen) {
+        pill.className = "kitchen-pill open";
+        txt.textContent = "KITCHEN OPEN";
+        alertBar.style.display = "none";
+        drawerWarn.style.display = "none";
+        orderBtn.disabled = false;
+      } else {
+        pill.className = "kitchen-pill closed";
+        txt.textContent = "KITCHEN CLOSED";
+        alertBar.style.display = "block";
+        drawerWarn.style.display = "block";
+        orderBtn.disabled = true;
+      }
+
+      const ad = state.featuredAd;
+      document.getElementById("adRibbonText").textContent = ad.ribbon || "TODAY'S HOT OFFER";
+      document.getElementById("adPosterImage").src = ad.image || FALLBACK_IMG;
+      document.getElementById("adOfferTitle").textContent = ad.title || "Mangalo Special";
+      document.getElementById("adOfferDesc").textContent = ad.desc || "";
+      document.getElementById("adOfferPrice").textContent = ad.price || 130;
+      document.getElementById("adOfferOldPrice").textContent = ad.oldPrice ? `₹${ad.oldPrice}` : "";
+
+      const blocksWrap = document.getElementById("customBlocksWrap");
+      blocksWrap.innerHTML = state.customBlocks.map((b) => `
+        <div class="custom-block-card">
+          <div>
+            <strong style="font-size:0.95rem;">${esc(b.title)}</strong>
+            <p style="font-size:0.8rem; color:#475569; margin-top:2px;">${esc(b.desc)}</p>
+          </div>
+          ${b.ctaText && b.ctaUrl ? `<a href="${esc(b.ctaUrl)}" target="_blank" rel="noopener" class="back-btn" style="text-decoration:none;">${esc(b.ctaText)}</a>` : ""}
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("adOrderNowBtn").addEventListener("click", () => {
+      if (!state.kitchenOpen) {
+        showToast("Kitchen is currently CLOSED.");
+        return;
+      }
+      const target = state.products.find((p) => p.id === state.featuredAd.productId) || state.products[0];
+      if (!target || target.available === false) {
+        showToast("Offer item is not available right now.");
+        return;
+      }
+      state.cart[target.id] = (state.cart[target.id] || 0) + 1;
+      updateCartUI();
+      document.getElementById("cartDrawer").classList.add("open");
+      showToast(`Added ${target.name}`);
+    });
+
+    // Coupon Code Validation with Start Date/Time & End Date/Time
+    function validateAndCalcCoupon(itemsTotal) {
+      const msgEl = document.getElementById("couponStatusMsg");
+      if (!state.appliedCoupon) {
+        msgEl.style.display = "none";
+        return 0;
+      }
+      const codeUpper = state.appliedCoupon.toUpperCase();
+      const c = state.coupons.find((x) => String(x.code || "").trim().toUpperCase() === codeUpper);
+
+      if (!c) {
+        msgEl.style.display = "block";
+        msgEl.style.color = "var(--red)";
+        msgEl.textContent = `Invalid coupon code "${codeUpper}".`;
+        return 0;
+      }
+
+      const now = Date.now();
+      const startMs = c.startAt ? new Date(c.startAt).getTime() : 0;
+      const endMs = c.endAt ? new Date(c.endAt).getTime() : Number.MAX_SAFE_INTEGER;
+
+      if (now < startMs) {
+        msgEl.style.display = "block";
+        msgEl.style.color = "var(--red)";
+        msgEl.textContent = `Coupon ${codeUpper} starts at ${new Date(startMs).toLocaleString()}.`;
+        return 0;
+      }
+
+      if (now > endMs) {
+        msgEl.style.display = "block";
+        msgEl.style.color = "var(--red)";
+        msgEl.textContent = `Coupon ${codeUpper} expired on ${new Date(endMs).toLocaleString()}.`;
+        return 0;
+      }
+
+      const minReq = Number(c.minCart || 0);
+      if (itemsTotal < minReq) {
+        msgEl.style.display = "block";
+        msgEl.style.color = "var(--red)";
+        msgEl.textContent = `Minimum cart ₹${minReq} needed for ${codeUpper}.`;
+        return 0;
+      }
+
+      let disc = 0;
+      if (c.type === "percent") {
+        disc = +(itemsTotal * (Number(c.value || 0) / 100)).toFixed(2);
+      } else {
+        disc = +Math.min(itemsTotal, Number(c.value || 0)).toFixed(2);
+      }
+
+      msgEl.style.display = "block";
+      msgEl.style.color = "var(--green)";
+      msgEl.textContent = `Coupon ${codeUpper} applied! You save ₹${disc.toFixed(2)}.`;
+      return disc;
+    }
+
+    document.getElementById("applyCouponBtn").addEventListener("click", () => {
+      const val = document.getElementById("couponCodeInput").value.trim().toUpperCase();
+      state.appliedCoupon = val || null;
+      updateCartUI();
+    });
+
+    function getProductRatingInfo(productId) {
+      const list = state.ratings.filter((r) => r.productId === productId);
+      const alreadyRated = list.some((r) => r.deviceId === DEVICE_ID);
+      if (list.length === 0) return { avg: "5.0", count: 0, alreadyRated };
+      const sum = list.reduce((acc, r) => acc + (Number(r.stars) || 5), 0);
+      return { avg: (sum / list.length).toFixed(1), count: list.length, alreadyRated };
+    }
+
+    // Category cards without item count badge
+    function renderCategories() {
+      const grid = document.getElementById("categoryCardsGrid");
+      grid.innerHTML = state.categories.map((c) => `
+        <button type="button" class="cat-card" data-cat="${esc(c.id)}">
+          <div class="cat-img">
+            <img src="${esc(c.image || FALLBACK_IMG)}" alt="${esc(c.name)}" loading="lazy" onerror="this.src='${FALLBACK_IMG}'" />
+          </div>
+          <div class="cat-body">
+            <h4>${esc(c.name)}</h4>
+            <span>&rarr;</span>
+          </div>
+        </button>
+      `).join("");
+
+      grid.querySelectorAll(".cat-card").forEach((btn) => {
+        btn.addEventListener("click", () => openCategoryPage(btn.dataset.cat));
+      });
+    }
+
+    function buildProductCard(p) {
+      const q = state.cardQty[p.id] || 1;
+      const avail = p.available !== false;
+      const rInfo = getProductRatingInfo(p.id);
+      const rateText = rInfo.count > 0 ? `${rInfo.avg} (${rInfo.count})` : "Rate ★";
+
+      return `
+        <article class="prod-card" data-pid="${esc(p.id)}">
+          <div class="prod-media">
+            <img src="${esc(p.img || FALLBACK_IMG)}" alt="${esc(p.name)}" loading="lazy" onerror="this.src='${FALLBACK_IMG}'" />
+            ${p.popular && avail ? `<span class="tag-badge">BESTSELLER</span>` : ""}
+            ${!avail ? `<div class="oos-overlay"><span class="oos-tag">OUT OF STOCK</span></div>` : ""}
+            <div class="diet-dot ${p.diet === "nonveg" ? "nonveg" : ""}"><span></span></div>
+          </div>
+          <div class="prod-info">
+            <div>
+              <h4 class="prod-name">${esc(p.name)}</h4>
+              <p class="prod-sub">${esc(p.sub || "")}</p>
+              <button type="button" class="rating-pill-btn open-rate-btn" data-pid="${esc(p.id)}">
+                <span class="star-ico">★</span>
+                <span>${rateText}</span>
+              </button>
+              <div class="price-row">
+                <span class="prod-price">₹${Number(p.price || 0)}</span>
+                <span class="avail-tag ${avail ? "" : "out"}">${avail ? "In Stock" : "Out of Stock"}</span>
+              </div>
+            </div>
+            <div class="card-actions">
+              <div class="qty-box">
+                <button type="button" class="q-minus" ${!avail ? "disabled" : ""}>&minus;</button>
+                <span class="q-num">${q}</span>
+                <button type="button" class="q-plus" ${!avail ? "disabled" : ""}>+</button>
+              </div>
+              <button type="button" class="add-btn" ${!avail ? "disabled" : ""}>${avail ? "Add to Cart" : "Out of Stock"}</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function wireProductEvents(container) {
+      container.querySelectorAll(".open-rate-btn").forEach((btn) => {
+        btn.addEventListener("click", () => openProductRatingModal(btn.dataset.pid));
+      });
+
+      container.querySelectorAll(".prod-card").forEach((card) => {
+        const pid = card.dataset.pid;
+        const prod = state.products.find((x) => x.id === pid);
+        if (!prod || prod.available === false) return;
+        const numEl = card.querySelector(".q-num");
+
+        card.querySelector(".q-minus").addEventListener("click", () => {
+          const cur = state.cardQty[pid] || 1;
+          if (cur > 1) { state.cardQty[pid] = cur - 1; numEl.textContent = state.cardQty[pid]; }
+        });
+
+        card.querySelector(".q-plus").addEventListener("click", () => {
+          const cur = state.cardQty[pid] || 1;
+          state.cardQty[pid] = cur + 1;
+          numEl.textContent = state.cardQty[pid];
+        });
+
+        card.querySelector(".add-btn").addEventListener("click", () => {
+          const addQty = state.cardQty[pid] || 1;
+          state.cart[pid] = (state.cart[pid] || 0) + addQty;
+          state.cardQty[pid] = 1;
+          numEl.textContent = "1";
+          updateCartUI();
+          showToast(`Added ${addQty} × ${prod.name}`);
+        });
+      });
+    }
+
+    const ratingBackdrop = document.getElementById("ratingModalBackdrop");
+    const pickStars = document.querySelectorAll("#starPickRow .pick-star");
+
+    pickStars.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.pickedStars = Number(btn.dataset.val);
+        pickStars.forEach((b) => b.classList.toggle("active", Number(b.dataset.val) <= state.pickedStars));
+      });
+    });
+
+    function openProductRatingModal(pid) {
+      const prod = state.products.find((p) => p.id === pid);
+      if (!prod) return;
+      state.ratingModalPid = pid;
+      state.pickedStars = 5;
+      pickStars.forEach((b) => b.classList.add("active"));
+
+      const rInfo = getProductRatingInfo(pid);
+      document.getElementById("rateModalProdName").textContent = prod.name;
+      document.getElementById("rateModalAvgText").textContent =
+        rInfo.count > 0 ? `Average Rating: ${rInfo.avg} ★ (${rInfo.count} ratings)` : "Be the first to rate this item!";
+
+      if (rInfo.alreadyRated) {
+        document.getElementById("ratingInputArea").style.display = "none";
+        document.getElementById("ratingThankYouArea").style.display = "block";
+      } else {
+        document.getElementById("ratingInputArea").style.display = "block";
+        document.getElementById("ratingThankYouArea").style.display = "none";
+      }
+      ratingBackdrop.classList.add("open");
+    }
+
+    document.getElementById("closeRatingModalBtn").addEventListener("click", () => ratingBackdrop.classList.remove("open"));
+    ratingBackdrop.addEventListener("click", (e) => { if (e.target === ratingBackdrop) ratingBackdrop.classList.remove("open"); });
+
+    document.getElementById("submitProductRatingBtn").addEventListener("click", async () => {
+      const pid = state.ratingModalPid;
+      if (!pid) return;
+      const rInfo = getProductRatingInfo(pid);
+      if (rInfo.alreadyRated) {
+        document.getElementById("ratingInputArea").style.display = "none";
+        document.getElementById("ratingThankYouArea").style.display = "block";
+        return;
+      }
+
+      const btn = document.getElementById("submitProductRatingBtn");
+      btn.disabled = true;
+      btn.textContent = "Submitting...";
+
+      try {
+        await addDoc(collection(db, "productRatings"), {
+          productId: pid,
+          stars: state.pickedStars,
+          deviceId: DEVICE_ID,
+          createdAt: serverTimestamp()
+        });
+      } catch {
+        state.ratings.push({ productId: pid, stars: state.pickedStars, deviceId: DEVICE_ID });
+        renderPopular();
+        renderGlobalSearch();
+        if (state.activeCatId) renderCategoryItems();
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Submit Rating";
+        document.getElementById("ratingInputArea").style.display = "none";
+        document.getElementById("ratingThankYouArea").style.display = "block";
+      }
+    });
+
+    function renderPopular() {
+      const popList = state.products.filter((p) => p.popular);
+      const grid = document.getElementById("popularProductsGrid");
+      grid.innerHTML = popList.map(buildProductCard).join("");
+      wireProductEvents(grid);
+    }
+
+    function openCategoryPage(catId) {
+      const cat = state.categories.find((c) => c.id === catId);
+      if (!cat) return;
+      state.activeCatId = catId;
+      document.getElementById("homePageView").style.display = "none";
+      document.getElementById("categoryPageView").style.display = "block";
+      document.getElementById("catPageTitle").textContent = cat.name;
+      document.getElementById("catSearchInput").value = "";
+      renderCategoryItems();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function goHomePage() {
+      state.activeCatId = null;
+      document.getElementById("categoryPageView").style.display = "none";
+      document.getElementById("homePageView").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    document.getElementById("backHomeBtn").addEventListener("click", goHomePage);
+    document.getElementById("logoHomeBtn").addEventListener("click", goHomePage);
+
+    function renderCategoryItems() {
+      const term = document.getElementById("catSearchInput").value.trim().toLowerCase();
+      const items = state.products.filter(
+        (p) => p.cat === state.activeCatId && (!term || p.name.toLowerCase().includes(term) || (p.sub || "").toLowerCase().includes(term))
+      );
+      document.getElementById("catPageSubtitle").textContent = `${items.length} items`;
+      const grid = document.getElementById("catProductsGrid");
+      grid.innerHTML = items.length
+        ? items.map(buildProductCard).join("")
+        : `<p style="grid-column:1/-1; text-align:center; padding:30px; color:var(--muted);">No items matched your search.</p>`;
+      wireProductEvents(grid);
+    }
+
+    document.getElementById("catSearchInput").addEventListener("input", renderCategoryItems);
+
+    const globalSearchInput = document.getElementById("globalSearchInput");
+    const clearGlobalSearch = document.getElementById("clearGlobalSearch");
+
+    function renderGlobalSearch() {
+      const q = globalSearchInput.value.trim().toLowerCase();
+      const sec = document.getElementById("globalSearchSection");
+      const main = document.getElementById("homeMainContent");
+
+      if (!q) {
+        clearGlobalSearch.style.display = "none";
+        sec.style.display = "none";
+        main.style.display = "block";
+        return;
+      }
+
+      clearGlobalSearch.style.display = "block";
+      sec.style.display = "block";
+      main.style.display = "none";
+
+      const matches = state.products.filter((p) => p.name.toLowerCase().includes(q) || (p.sub || "").toLowerCase().includes(q));
+      document.getElementById("globalSearchCount").textContent = `${matches.length} items`;
+      const grid = document.getElementById("globalSearchGrid");
+      grid.innerHTML = matches.length
+        ? matches.map(buildProductCard).join("")
+        : `<p style="grid-column:1/-1; text-align:center; padding:30px; color:var(--muted);">No item found for "${esc(q)}".</p>`;
+      wireProductEvents(grid);
+    }
+
+    globalSearchInput.addEventListener("input", renderGlobalSearch);
+    clearGlobalSearch.addEventListener("click", () => {
+      globalSearchInput.value = "";
+      renderGlobalSearch();
+    });
+
+    function calculateBill() {
+      let totalQty = 0;
+      let itemsTotal = 0;
+      let hasSnacksItem = false;
+      const lines = [];
+
+      Object.entries(state.cart).forEach(([pid, qty]) => {
+        const p = state.products.find((x) => x.id === pid);
+        if (!p || p.available === false || qty <= 0) return;
+        const lineAmt = Number(p.price || 0) * qty;
+        totalQty += qty;
+        itemsTotal += lineAmt;
+        if (p.cat === "snacks") hasSnacksItem = true;
+        lines.push({ ...p, qty, lineAmt });
+      });
+
+      const discountAmt = validateAndCalcCoupon(itemsTotal);
+      const discountedSubtotal = Math.max(0, itemsTotal - discountAmt);
+
+      const webCharge = +(discountedSubtotal * (state.webChargePct / 100)).toFixed(2);
+      const packCharge = +(discountedSubtotal * (state.packChargePct / 100)).toFixed(2);
+
+      let deliveryCharge = 0;
+      let deliveryReason = "standard";
+
+      if (itemsTotal > 0) {
+        if (hasSnacksItem) {
+          deliveryCharge = state.deliveryCharge;
+          deliveryReason = "snacks";
+        } else if (discountedSubtotal >= state.freeDeliveryThreshold) {
+          deliveryCharge = 0;
+          deliveryReason = "free";
+        } else {
+          deliveryCharge = state.deliveryCharge;
+          deliveryReason = "standard";
+        }
+      }
+
+      const grandTotal = +(discountedSubtotal + webCharge + packCharge + deliveryCharge).toFixed(2);
+
+      return {
+        totalQty,
+        itemsTotal,
+        discountAmt,
+        discountedSubtotal,
+        webCharge,
+        packCharge,
+        deliveryCharge,
+        deliveryReason,
+        hasSnacksItem,
+        grandTotal,
+        lines
+      };
+    }
+
+    function updateCartUI() {
+      const bill = calculateBill();
+
+      document.getElementById("topCartCount").textContent = bill.totalQty;
+      const bar = document.getElementById("bottomCartBar");
+      if (bill.totalQty > 0) {
+        bar.classList.add("show");
+        document.getElementById("barItemCount").textContent = `${bill.totalQty} Item${bill.totalQty > 1 ? "s" : ""}`;
+        document.getElementById("barItemTotal").textContent = `₹${bill.grandTotal.toFixed(0)}`;
+      } else {
+        bar.classList.remove("show");
+      }
+
+      const listEl = document.getElementById("cartItemsList");
+      const formWrap = document.getElementById("checkoutFormWrap");
+
+      if (bill.lines.length === 0) {
+        listEl.innerHTML = `<p style="text-align:center; padding:30px 10px; color:var(--muted);">Your cart is empty.</p>`;
+        formWrap.style.display = "none";
+        return;
+      }
+
+      formWrap.style.display = "block";
+      listEl.innerHTML = bill.lines
+        .map(
+          (item) => `
+          <div class="cart-line">
+            <div style="flex:1;">
+              <strong style="font-size:0.88rem; display:block;">${esc(item.name)}</strong>
+              <small style="color:var(--muted);">₹${item.price} × ${item.qty} = ₹${item.lineAmt}</small>
+            </div>
+            <div class="qty-box">
+              <button type="button" class="c-dec" data-id="${esc(item.id)}">&minus;</button>
+              <span>${item.qty}</span>
+              <button type="button" class="c-inc" data-id="${esc(item.id)}">+</button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+
+      listEl.querySelectorAll(".c-dec").forEach((b) => {
+        b.addEventListener("click", () => {
+          const id = b.dataset.id;
+          if (state.cart[id] > 1) state.cart[id]--;
+          else delete state.cart[id];
+          updateCartUI();
+        });
+      });
+
+      listEl.querySelectorAll(".c-inc").forEach((b) => {
+        b.addEventListener("click", () => {
+          const id = b.dataset.id;
+          state.cart[id] = (state.cart[id] || 0) + 1;
+          updateCartUI();
+        });
+      });
+
+      document.getElementById("billItemsTotal").textContent = `₹${bill.itemsTotal.toFixed(2)}`;
+
+      const discRow = document.getElementById("discountRow");
+      if (bill.discountAmt > 0) {
+        discRow.style.display = "flex";
+        document.getElementById("appliedCouponLabel").textContent = state.appliedCoupon;
+        document.getElementById("billDiscountAmt").textContent = `-₹${bill.discountAmt.toFixed(2)}`;
+      } else {
+        discRow.style.display = "none";
+      }
+
+      document.getElementById("billWebCharge").textContent = `₹${bill.webCharge.toFixed(2)}`;
+      document.getElementById("billPackCharge").textContent = `₹${bill.packCharge.toFixed(2)}`;
+      document.getElementById("billDeliveryCharge").textContent =
+        bill.deliveryCharge === 0 ? "FREE (₹0)" : `₹${bill.deliveryCharge.toFixed(2)}`;
+      document.getElementById("billGrandTotal").textContent = `₹${bill.grandTotal.toFixed(2)}`;
+
+      const ruleBox = document.getElementById("deliveryRuleStatus");
+      if (bill.deliveryReason === "free") {
+        ruleBox.className = "delivery-note-badge free";
+        ruleBox.textContent = `FREE Delivery unlocked on ₹${state.freeDeliveryThreshold}+ orders!`;
+      } else if (bill.deliveryReason === "snacks") {
+        ruleBox.className = "delivery-note-badge snacks-warn";
+        ruleBox.textContent = `Snacks item in cart: ₹${state.deliveryCharge} delivery charge applies.`;
+      } else {
+        const diff = Math.max(0, state.freeDeliveryThreshold - bill.discountedSubtotal).toFixed(0);
+        ruleBox.className = "delivery-note-badge info";
+        ruleBox.textContent = `Fixed Delivery ₹${state.deliveryCharge} (Add ₹${diff} more for FREE delivery on ₹${state.freeDeliveryThreshold}+, excluding Snacks).`;
+      }
+
+      const minWarn = document.getElementById("minOrderWarning");
+      const orderBtn = document.getElementById("sendWhatsAppOrderBtn");
+
+      if (bill.discountedSubtotal < state.minOrder) {
+        minWarn.style.display = "block";
+        document.getElementById("minOrderDiff").textContent = Math.max(0, state.minOrder - bill.discountedSubtotal).toFixed(0);
+        orderBtn.disabled = true;
+      } else {
+        minWarn.style.display = "none";
+        orderBtn.disabled = !state.kitchenOpen;
+      }
+    }
+
+    const cartDrawer = document.getElementById("cartDrawer");
+    document.getElementById("openCartTopBtn").addEventListener("click", () => cartDrawer.classList.add("open"));
+    document.getElementById("bottomCartBar").addEventListener("click", () => cartDrawer.classList.add("open"));
+    document.getElementById("closeCartBtn").addEventListener("click", () => cartDrawer.classList.remove("open"));
+    cartDrawer.addEventListener("click", (e) => { if (e.target === cartDrawer) cartDrawer.classList.remove("open"); });
+
+    document.getElementById("shikarpurOrderForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!state.kitchenOpen) {
+        showToast("Kitchen is currently CLOSED!");
+        return;
+      }
+
+      const bill = calculateBill();
+      if (bill.discountedSubtotal < state.minOrder) {
+        showToast(`Minimum order ₹${state.minOrder} required!`);
+        return;
+      }
+
+      const name = document.getElementById("custName").value.trim();
+      const mobile = document.getElementById("custMobile").value.trim();
+      const address = document.getElementById("custAddress").value.trim();
+      const notes = document.getElementById("custNotes").value.trim();
+
+      if (name.length < 2) {
+        showToast("अपना नाम डालें / Please enter your name.");
+        document.getElementById("custName").focus();
+        return;
+      }
+      if (mobile.replace(/\D/g, "").length < 10) {
+        showToast("अपना मोबाइल नंबर डालें / Enter valid 10-digit mobile.");
+        document.getElementById("custMobile").focus();
+        return;
+      }
+      if (address.length < 5) {
+        showToast("अपना पूरा पता डालें / Enter Shikarpur address.");
+        document.getElementById("custAddress").focus();
+        return;
+      }
+
+      const itemsText = bill.lines
+        .map((item, idx) => `${idx + 1}. *${item.name}* — ₹${item.price} × ${item.qty} = ₹${item.lineAmt}`)
+        .join("\n");
+
+      const deliveryText =
+        bill.deliveryCharge === 0
+          ? "FREE (₹0)"
+          : bill.hasSnacksItem
+          ? `₹${bill.deliveryCharge.toFixed(2)} (Snacks)`
+          : `₹${bill.deliveryCharge.toFixed(2)} (Fixed)`;
+
+      const waMsg = [
+        `*NEW ORDER — ${state.brandTitle}*`,
+        `────────────────────────`,
+        `*Name:* ${name}`,
+        `*Mobile:* ${mobile}`,
+        `*Area:* Shikarpur Only Delivery`,
+        `*Address:* ${address}`,
+        notes ? `*Notes:* ${notes}` : null,
+        `────────────────────────`,
+        itemsText,
+        `────────────────────────`,
+        `*Items Total:* ₹${bill.itemsTotal.toFixed(2)}`,
+        bill.discountAmt > 0 ? `*Coupon (${state.appliedCoupon}):* -₹${bill.discountAmt.toFixed(2)}` : null,
+        `*Website (${state.webChargePct}%):* ₹${bill.webCharge.toFixed(2)}`,
+        `*Packaging (${state.packChargePct}%):* ₹${bill.packCharge.toFixed(2)}`,
+        `*Delivery:* ${deliveryText}`,
+        `*GRAND TOTAL:* ₹${bill.grandTotal.toFixed(2)}`
+      ]
+        .filter(Boolean)
+        .join("\n");
+
+      window.open(`https://wa.me/${state.whatsappNumber}?text=${encodeURIComponent(waMsg)}`, "_blank", "noopener");
+    });
+
+    applyStoreConfigUI();
+    renderCategories();
+    renderPopular();
+    updateCartUI();
+  </script>
+</body>
+</html>
