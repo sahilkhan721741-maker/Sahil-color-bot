@@ -21,7 +21,11 @@
     #siteShutdownScreen { display: none; position: fixed; inset: 0; z-index: 200; background: #161922; color: #FFFFFF; align-items: center; justify-content: center; text-align: center; padding: 24px; }
     #siteShutdownScreen.active { display: flex; }
 
-    .ticker-bar { background: var(--secondary); color: #FFF; font-size: 0.78rem; font-weight: 600; padding: 7px 0; overflow: hidden; white-space: nowrap; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .ticker-bar { background: var(--secondary); color: #FFF; font-size: 0.78rem; font-weight: 600; padding: 5px 0 5px 0; display: flex; align-items: center; gap: 8px; white-space: nowrap; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .ticker-wrap { flex: 1; min-width: 0; overflow: hidden; }
+    .ig-follow { flex: none; display: inline-flex; align-items: center; gap: 5px; margin-right: 10px; padding: 4px 10px; border-radius: 999px; background: linear-gradient(45deg,#F59E0B,#EF4444 45%,#C026D3 80%,#7C3AED); color: #FFF; font-size: 0.72rem; font-weight: 800; text-decoration: none; line-height: 1.2; }
+    .ig-follow svg { width: 14px; height: 14px; fill: none; stroke: #FFF; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .ig-follow[hidden] { display: none; }
     .ticker-track { display: inline-block; padding-left: 100%; animation: tickerMove 24s linear infinite; color: #FDE047; }
     .ticker-track span { margin-right: 42px; }
     @keyframes tickerMove { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
@@ -202,11 +206,12 @@
   </div>
 
   <div class="ticker-bar">
-    <div class="ticker-track" id="tickerTrack">
+    <div class="ticker-wrap"><div class="ticker-track" id="tickerTrack">
       <span>Fast 30-Min Delivery in Shikarpur</span>
       <span>Minimum Order ₹50 | Delivery ₹19</span>
       <span>FREE Delivery on ₹699+ Orders</span>
-    </div>
+    </div></div>
+    <a class="ig-follow" id="igFollow" href="#" target="_blank" rel="noopener noreferrer" hidden aria-label="Follow on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg>Follow</a>
   </div>
 
   <header>
@@ -536,6 +541,15 @@
     state.productsReady = false;
     state.limits = { pop: 24, search: 24, cat: 24 };
     const MAX_QTY = 99;
+    // Featured offer is its own cart item and is billed at the OFFER price shown on the poster
+    const AD_ID = "ad_offer";
+    function adPrice() { return Number(state.featuredAd && state.featuredAd.price) || 130; }
+    function adCartItem() {
+      if (state.adHidden) return null;
+      const ad = state.featuredAd || {};
+      return { id: AD_ID, name: ad.title || "Mangalo Special", sub: "Special Offer", price: adPrice(), available: true, img: ad.image || FALLBACK_IMG };
+    }
+    function cartProduct(pid) { return pid === AD_ID ? adCartItem() : state.products.find((x) => x.id === pid); }
     // Website charge slabs by items total: below 150 = 4%, 150-249 = 3%, 250-499 = 2%, 500 and above = 1.7%
     function webPctFor(amount) {
       if (amount < 150) return 4;
@@ -769,6 +783,10 @@
         state.couponsEnabled = d.couponsEnabled !== false;
         state.helplineNumber = d.helplineNumber ? String(d.helplineNumber).replace(/\D/g, "") : "";
         state.logoUrl = d.logoUrl || "";
+        (function () {
+          var a = document.getElementById("igFollow"), u = String(d.instagramUrl || "").trim();
+          if (a) { if (/^https?:\/\//i.test(u)) { a.href = u; a.hidden = false; } else { a.hidden = true; a.removeAttribute("href"); } }
+        })();
         state.adHidden = Array.isArray(d.banners) && d.banners.length === 0 && !d.featuredAd;
         if (d.tickerText) {
           document.getElementById("tickerTrack").innerHTML = `<span>${esc(d.tickerText)}</span>`;
@@ -873,7 +891,7 @@
       adImg.onerror = () => { adImg.onerror = null; adImg.src = FALLBACK_IMG; };
       document.getElementById("adOfferTitle").textContent = ad.title || "Mangalo Special";
       document.getElementById("adOfferDesc").textContent = ad.desc || "";
-      document.getElementById("adOfferPrice").textContent = ad.price || 130;
+      document.getElementById("adOfferPrice").textContent = adPrice();
       document.getElementById("adOfferOldPrice").textContent = ad.oldPrice ? `₹${ad.oldPrice}` : "";
 
       document.getElementById("customBlocksWrap").innerHTML = state.customBlocks.map((b) => `
@@ -889,9 +907,9 @@
 
     document.getElementById("adOrderNowBtn").addEventListener("click", () => {
       if (!state.kitchenOpen) { showToast("Kitchen is currently CLOSED."); return; }
-      const target = state.products.find((p) => p.id === state.featuredAd.productId) || null;
-      if (!target || target.available === false) { showToast("Offer item is not available right now."); return; }
-      state.cart[target.id] = Math.min(MAX_QTY, (state.cart[target.id] || 0) + 1);
+      const target = adCartItem();
+      if (!target) { showToast("Offer item is not available right now."); return; }
+      state.cart[AD_ID] = Math.min(MAX_QTY, (state.cart[AD_ID] || 0) + 1);
       updateCartUI();
       openCartDrawer();
       showToast(`Added ${target.name}`);
@@ -1268,8 +1286,8 @@
       const removed = [];
 
       Object.entries(state.cart).forEach(([pid, qty]) => {
-        const p = state.products.find((x) => x.id === pid);
-        if (!p) { if (state.productsReady) delete state.cart[pid]; return; } // keep until the real menu has loaded
+        const p = cartProduct(pid);
+        if (!p) { if (pid === AD_ID || state.productsReady) delete state.cart[pid]; return; } // keep until the real menu has loaded
         if (p.available === false) { removed.push(p.name); delete state.cart[pid]; return; }
         const q = Math.min(MAX_QTY, Math.floor(Number(qty)));
         if (!(q > 0)) { delete state.cart[pid]; return; }
