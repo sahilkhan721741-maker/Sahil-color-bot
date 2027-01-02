@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<script>addEventListener("error",function(e){if(!e.filename)return;oops()});addEventListener("unhandledrejection",oops);function oops(){if(document.getElementById("oops")||!document.body)return;var d=document.createElement("div");d.id="oops";d.textContent="Oops! Kuch gadbad hui, page refresh karein.";d.style.cssText="position:fixed;top:10px;left:10px;right:10px;z-index:9999;background:#b91c1c;color:#fff;padding:14px;border-radius:10px;text-align:center";document.body.appendChild(d);setTimeout(function(){d.remove()},5000)}</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>MANGA LO Rider</title><link rel="manifest" href="rider-manifest.json"><link rel="apple-touch-icon" href="rider-icon-192.png">
+<script>
+(function () {
+  var ev = null, waiting = false, btn;
+  var ua = navigator.userAgent;
+  var standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(function () {});
+  function ask() { var e = ev; ev = null; e.prompt(); }
+  addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); ev = e; if (waiting) { waiting = false; label(); } });
+  addEventListener("appinstalled", function () { ev = null; if (btn) btn.hidden = true; });
+  var old;
+  function label() { if (btn && old) { btn.textContent = old; btn.disabled = false; } }
+  addEventListener("DOMContentLoaded", function () {
+    btn = document.getElementById("install");
+    if (!btn) return;
+    btn.hidden = standalone;
+    old = btn.textContent;
+    btn.addEventListener("click", function () {
+      if (ev) return ask();
+      if (/iphone|ipad|ipod/i.test(ua)) return alert("iPhone par: Safari me Share button dabao, phir 'Add to Home Screen'");
+      // WhatsApp / Instagram / Facebook ke andar install nahi hota, Chrome me kholo
+      if (/Android/i.test(ua) && /; wv\)|FBAN|FBAV|Instagram|Line\//i.test(ua)) {
+        location.href = "intent://" + location.host + location.pathname + "#Intent;scheme=https;package=com.android.chrome;end";
+        return;
+      }
+      btn.textContent = "Taiyar ho raha hai..."; btn.disabled = true; waiting = true;
+      setTimeout(function () {
+        if (!waiting) return;
+        waiting = false; label();
+        alert("Install abhi shuru nahi hua. Agar app pehle se phone me hai to wahi kholo. Nahi to page Chrome me refresh karke dobara dabao.");
+      }, 6000);
+    });
+  });
+})();
+</script>
+<style>body{font-family:sans-serif;background:#0b1026;color:#fff;padding:16px}input,button{width:100%;box-sizing:border-box;padding:14px;margin:6px 0;font-size:1rem;border-radius:10px;border:0}button{background:#f5c95b;font-weight:700}div.c{background:#151d42;padding:14px;border-radius:14px;margin-top:14px}a{color:#f5c95b}</style>
+<button id="install" style="background:#16a34a;color:#fff">⬇ App Download</button>
+<h2>🛵 Rider Panel</h2>
+<section id="login"><input id="em" placeholder="Mobile number ya Email"><input id="pw" type="password" placeholder="Password (kam se kam 6)"><div id="reg" hidden><input id="nm" placeholder="Aapka naam" maxlength="60"><input id="mob" inputmode="numeric" maxlength="14" placeholder="Mobile number"><input id="pw2" type="password" placeholder="Password dobara"><canvas id="cap" width="200" height="60" style="background:#fff;border-radius:8px"></canvas><input id="capIn" inputmode="numeric" placeholder="Upar wale number likho"></div><button id="go">Login</button><button id="sw">Naya account: Register</button></section>
+<div id="tabs" hidden><button id="t1">📦 Delivery</button><button id="t2">💰 Meri Kamai</button><button id="out">Logout</button></div><section id="earn" hidden></section>
+<p id="msg"></p><section id="list"></section>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, query, where, onSnapshot, writeBatch, doc, setDoc, increment, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const app = initializeApp({
+      apiKey: "AIzaSyA7KthTaRT5LenrbEkICNmk90g2kXl7LvM",
+      authDomain: "minga-lo.firebaseapp.com",
+      projectId: "minga-lo",
+      storageBucket: "minga-lo.firebasestorage.app",
+      messagingSenderId: "206302344562",
+      appId: "1:206302344562:web:f3713711992779a7d399eb",
+      measurementId: "G-RWG97D7G88"
+    });
+const auth = getAuth(app), db = getFirestore(app), $ = (i) => document.getElementById(i);
+const say = (t) => { $("msg").textContent = t; };
+const el = (tag, text) => { const e = document.createElement(tag); e.textContent = text; return e; };
+let reg = false, code = "", stop, stopMe, me;
+function captcha() {
+  code = String(1000 + Math.floor(Math.random() * 9000));
+  const c = $("cap").getContext("2d");
+  c.clearRect(0, 0, 200, 60); c.fillStyle = "#111"; c.font = "bold 36px monospace"; c.fillText(code.split("").join(" "), 20, 42);
+  c.fillRect(10, 20 + Math.random() * 20, 180, 1);
+}
+$("sw").onclick = () => { reg = !reg; $("reg").hidden = !reg; $("em").hidden = reg; say(""); $("go").textContent = reg ? "Register" : "Login"; $("sw").textContent = reg ? "Account hai: Login" : "Naya account: Register"; if (reg) captcha(); };
+$("go").onclick = async () => {
+  const clean = (x) => x.replace(/[\s-]/g, "").replace(/^(\+91|91(?=\d{10}$)|0(?=\d{10}$))/, "");
+  const v = (reg ? $("mob") : $("em")).value.trim(), pw = $("pw").value;
+  const email = /^[6-9][0-9]{9}$/.test(clean(v)) ? clean(v) + "@rider.mangalo.app" : v;
+  if (reg) {
+    const name = $("nm").value.trim(), mobile = clean($("mob").value.trim());
+    if (name.length < 2 || !/^[6-9][0-9]{9}$/.test(mobile)) return say("Naam aur sahi 10 ank ka mobile number daalo");
+    if (pw.length < 6) return say("Password kam se kam 6 akshar ka rakho");
+    try { localStorage.setItem("ml_rider_reg", JSON.stringify({ name, mobile })); } catch (e) {}
+  }
+  if (reg && pw !== $("pw2").value) return say("Dono password same nahi hain");
+  if (reg && $("capIn").value.trim() !== code) { captcha(); return say("Captcha galat hai"); }
+  try { await (reg ? createUserWithEmailAndPassword : signInWithEmailAndPassword)(auth, email, pw); say(""); }
+  catch (e) {
+    const m = {
+      "auth/email-already-in-use": "Is number se account pehle se hai, Login karo",
+      "auth/invalid-credential": "Number/Email ya password galat hai",
+      "auth/invalid-email": "Sahi mobile number ya email daalo",
+      "auth/network-request-failed": "Internet check karo",
+      "auth/too-many-requests": "Bahut baar try hua, thodi der baad karo",
+      "auth/operation-not-allowed": "Registration band hai: Admin Firebase me Email/Password chalu kare"
+    };
+    say((m[e.code] || "Nahi hua") + " (" + e.code + ")");
+    if (reg) captcha();
+  }
+};
+$("out").onclick = () => signOut(auth);
+function tab(earn) { $("earn").hidden = !earn; $("list").hidden = earn; }
+$("t1").onclick = () => tab(false);
+$("t2").onclick = () => tab(true);
+function watchOrders(u) {
+  stop = onSnapshot(query(collection(db, "orders"), where("riderUid", "==", u.uid), where("status", "==", "OUT_FOR_DELIVERY")), (snap) => {
+    $("list").replaceChildren();
+    say(snap.empty ? "Abhi koi delivery nahi hai" : "");
+    snap.forEach((d) => {
+      const o = d.data(), c = el("div", ""), call = el("a", "📞 " + o.customerMobile), inp = el("input", ""), btn = el("button", "Delivery complete");
+      c.className = "c"; call.href = "tel:" + o.customerMobile;
+      inp.placeholder = "Customer ka 4 ank ka code"; inp.inputMode = "numeric"; inp.maxLength = 4;
+      btn.onclick = async () => {
+        const b = writeBatch(db);
+        b.update(doc(db, "orders", d.id), { status: "DELIVERED", statusUpdatedAt: serverTimestamp(), riderCode: inp.value.trim(), riderUid: u.uid });
+        b.update(doc(db, "riders", u.uid), { count: increment(1), amount: increment(o.grandTotal), lastOrder: d.id });
+        b.set(doc(db, "track", d.id), { status: "DELIVERED" });
+        try { await b.commit(); say("✅ Delivery complete"); } catch (e) { say("Code galat hai ya permission nahi hai"); }
+      };
+      c.append(el("b", o.customerName + " · ₹" + o.grandTotal), el("p", o.customerAddress), call, inp, btn);
+      $("list").append(c);
+    });
+  }, () => say("Permission nahi hai"));
+}
+onAuthStateChanged(auth, (u) => {
+  if (stop) stop(); if (stopMe) stopMe(); stop = stopMe = null;
+  $("login").hidden = !!u; $("tabs").hidden = !u; $("list").replaceChildren(); $("earn").replaceChildren(); tab(false); say("");
+  if (!u) return;
+  const ref = doc(db, "riders", u.uid);
+  stopMe = onSnapshot(ref, (x) => {
+    if (!x.exists()) {
+      if (!x.metadata.fromCache) {
+        let info = {};
+        try { info = JSON.parse(localStorage.getItem("ml_rider_reg")) || {}; } catch (e) {}
+        setDoc(ref, { name: info.name || "", mobile: info.mobile || "", login: u.email.replace("@rider.mangalo.app", ""), approved: false, count: 0, amount: 0 }).catch((e) => say("Account save nahi hua (" + e.code + ")"));
+      }
+      return;
+    }
+    me = x.data();
+    $("earn").replaceChildren(el("h3", "Total delivery: " + me.count), el("h3", "Order value: ₹" + me.amount), el("h3", "Aapki kamai: ₹" + me.count * 9));
+    if (!me.approved) { if (stop) stop(); stop = null; $("list").replaceChildren(); say("Admin ke approve karne ka intezaar karein"); }
+    else if (!stop) watchOrders(u);
+  }, (e) => say("Rider data nahi khula (" + e.code + "). Admin Firestore Rules publish kare"));
+});
+</script>
